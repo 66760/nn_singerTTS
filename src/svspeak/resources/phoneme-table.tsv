@@ -1,0 +1,424 @@
+Language	Phoneme (System)	Phoneme (XSAMPA)	Sys. Category	Example
+Common	sil		silence	
+Common	cl		stop	
+Common	vf		stop	
+Common	br		silence	
+English	aa	A	vowel	*o*n
+English	ae	{	vowel	c*a*t
+English	ah	V+	vowel	*u*ncle
+English	ao	O	vowel	c*augh*t
+English	aw	aU	diphthong	*ou*t
+English	ax	@	vowel	*a*rena
+English	ay	aI	diphthong	f*i*ne
+English	b	b	stop	*b*ack
+English	ch	tS	affricate	bea*ch*
+English	d	d	stop	*d*ash
+English	dx	4	liquid	be*tt*er
+English	dr	dZr\	affricate	*dr*eam
+English	dh	D	fricative	*th*is
+English	eax	e@	diphthong	sq*uare* (British)
+English	eh	E	vowel	*b*ed
+English	er	@`	vowel	b*ur*g*er*
+English	ey	eI	diphthong	p*ay*
+English	f	f	fricative	*f*ill
+English	g	g	stop	*g*ame
+English	hh	h	fricative	*h*igh
+English	iax	i@	diphthong	n*ear* (British)
+English	ih	I	vowel	b*i*t
+English	iy	i	vowel	fr*ee*
+English	jh	dZ	affricate	*j*eans
+English	k	kh	stop	*k*iss
+English	l	l	liquid	*l*et
+English	ll	5	coda	fu*ll*
+English	m	m	nasal	*m*usic
+English	n	n	nasal	*n*ice
+English	ng	N	nasal	si*ng*
+English	oh	o_o	vowel	n*or*th (British)
+English	ow	oU	diphthong	r*ow*
+English	oy	OI	diphthong	b*oy*
+English	p	ph	stop	*p*ack
+English	q	?	stop	uh*-*oh
+English	r	r\	liquid	*r*ed
+English	s	s	fricative	*s*it
+English	sh	S	fricative	*sh*eep
+English	t	th	stop	*t*all
+English	tr	tSr\	affricate	*tr*ee
+English	th	T	fricative	*th*ink
+English	uax	U@	diphthong	c*ure* (British)
+English	uh	U	vowel	h*oo*k
+English	uw	u	vowel	b*oo*
+English	v	v	fricative	*v*al*v*e
+English	w	w	semivowel	*w*eep
+English	y	j	semivowel	*y*ou
+English	z	z	fricative	*z*oo
+English	zh	Z	fricative	vi*s*ion
+Japanese	a	a	vowel	あ *a*
+Japanese	i	i	vowel	い *i*
+Japanese	-i	i^	coda	あい a *-i*
+Japanese	u	M	vowel	う *u*
+Japanese	-u	u^	coda	あう a *-u*
+Japanese	e	e_o	vowel	え *e*
+Japanese	o	o_o	vowel	お *o*
+Japanese	N	N\	vowel	ん *N*
+Japanese	-N	N\^	coda	うん u *-N*
+Japanese	t	t	stop	た *t* a
+Japanese	d	d	stop	だ *d* a
+Japanese	s	s	fricative	さ *s* a
+Japanese	sh	s\	fricative	し *sh* i
+Japanese	j	dz\	affricate	じ *j* i
+Japanese	z	z	fricative	ざ *z* a
+Japanese	ts	ts	affricate	つ *ts* u
+Japanese	k	k	stop	か *k* a
+Japanese	kw	kw	stop	くぁ *kw* a
+Japanese	g	g	stop	が *g* a
+Japanese	gw	gw	stop	ぐぁ *gw* a
+Japanese	h	h	fricative	は *h* a
+Japanese	b	b	stop	ば *b* a
+Japanese	p	p	stop	ぱ *p* a
+Japanese	f	p\	fricative	ふ *f* u
+Japanese	ch	ts\	affricate	ち *ch* i
+Japanese	ry	4j	liquid	りゃ *ry* a
+Japanese	ky	kj	stop	きゃ *ky* a
+Japanese	py	pj	stop	ぴゃ *py* a
+Japanese	dy	dj	stop	でぃ *dy* i
+Japanese	ty	tj	stop	てぃ *ty* i
+Japanese	ny	J	nasal	にゃ *ny* a
+Japanese	hy	C	fricative	ひゃ *hy* a
+Japanese	my	mj	nasal	みゃ *my* a
+Japanese	gy	gj	stop	ぎゃ *gy* a
+Japanese	by	bj	stop	びゃ *by* a
+Japanese	n	n	nasal	な *n* a
+Japanese	m	m	nasal	ま *m* a
+Japanese	r	4	liquid	ら *r* a
+Japanese	w	w	semivowel	わ *w* a
+Japanese	v	v	fricative	ヴァ *v* a
+Japanese	y	j	semivowel	や *y* a
+Mandarin	a	a	vowel	大 d *a*
+Mandarin	aa	A	vowel	上 sh *aa* ng
+Mandarin	o/	O	vowel	喔 *o/*
+Mandarin	e/	@	vowel	声 sh *e/* ng
+Mandarin	ee	e-	vowel	每 m *ee* -i
+Mandarin	e	7	vowel	地 d *e*
+Mandarin	o	U	vowel	中 zh *o* ng
+Mandarin	u	u	vowel	不 b *u*
+Mandarin	i	i	vowel	梯 t *i*
+Mandarin	iz	M+	vowel	此 c *iz*
+Mandarin	ir	r\`	vowel	之 zh *ir*
+Mandarin	v	y	vowel	去 q *v*
+Mandarin	ao	au	diphthong	朝 ch *ao*
+Mandarin	ou	ou	diphthong	肉 r *ou*
+Mandarin	ia	ia	vowel	鸭 y *ia*
+Mandarin	iaa	iA	vowel	想 x *iaa* ng
+Mandarin	iao	iau	diphthong	叫 j *iao*
+Mandarin	ie	ie	vowel	撇 p *ie*
+Mandarin	iae	iE	vowel	千 q *iae* -n
+Mandarin	io	iU	vowel	永 y *io* ng
+Mandarin	iu	jou	diphthong	有 y *iu*
+Mandarin	va	y{	vowel	愿 y *va* -n
+Mandarin	ve	yE	vowel	雪 x *ve*
+Mandarin	ua	ua	vowel	花 h *ua*
+Mandarin	uaa	uA	vowel	望 w *uaa* ng
+Mandarin	ue/	u@	vowel	春 ch *ue/* -n
+Mandarin	ue	ue	vowel	最 z *ue* -i
+Mandarin	uo	uo	vowel	火 h *uo*
+Mandarin	-i	i^	coda	美 m ee *-i*
+Mandarin	-r	r\	coda	尔 a *-r*
+Mandarin	-n	:n	coda	兰 l a *-n*
+Mandarin	ng	:N	coda	邦 b aa *ng*
+Mandarin	b	pp	stop	邦 *b* aa ng
+Mandarin	p	ph	stop	旁 *p* aa ng
+Mandarin	d	tt	stop	地 *d* e
+Mandarin	t	th	stop	梯 *t* i
+Mandarin	g	kk	stop	高 *g* ao
+Mandarin	k	kh	stop	考 *k* ao
+Mandarin	j	tts\	affricate	叫 *j* iao
+Mandarin	z	tts	affricate	在 *z* a -i
+Mandarin	c	tsh	affricate	此 *c* iz
+Mandarin	zh	ts`	affricate	之 *zh* ir
+Mandarin	ch	ts`h	affricate	吃 *ch* ir
+Mandarin	h	x	fricative	火 *h* uo
+Mandarin	f	f	fricative	饭 *f* a -n
+Mandarin	s	s	fricative	私 *s* iz
+Mandarin	sh	s`	fricative	石 *sh* ir
+Mandarin	q	ts\h	affricate	去 *q* v
+Mandarin	x	s\	fricative	心 *x* i -n
+Mandarin	m	m	nasal	猫 *m* ao
+Mandarin	n	n	nasal	你 *n* i
+Mandarin	l	l	liquid	兰 *l* a -n
+Mandarin	r	z`	semivowel	肉 *r* ou
+Mandarin	w	w	semivowel	我 *w* uo
+Mandarin	y	j	semivowel	鸭 *y* ia
+Cantonese	z	tts	affricate	最 *z* eo -y
+Cantonese	c	tsh	affricate	清 *c* i -ng
+Cantonese	f	f	fricative	非 *f* e -i
+Cantonese	h	h	fricative	好 *h* o -u
+Cantonese	s	s	fricative	心 *s* a -m
+Cantonese	l	l	liquid	蘭 *l* aa -n
+Cantonese	m	m	nasal	貓 *m* aa -u
+Cantonese	n	n	nasal	年 *n* ii -n
+Cantonese	ng	N	nasal	我 *ng* oo
+Cantonese	w	w	semivowel	活 *w* uu -t
+Cantonese	j	j	semivowel	以 *j* ii
+Cantonese	b	pp	stop	百 *b* aa -k
+Cantonese	p	ph	stop	拍 *p* aa -k
+Cantonese	d	tt	stop	大 *d* aa -i
+Cantonese	t	th	stop	他 *t* aa
+Cantonese	g	kk	stop	家 *g* aa
+Cantonese	k	kh	stop	橋 *k* ii -u
+Cantonese	gw	kkw	stop	瓜 *gw* aa
+Cantonese	kw	kwh	stop	群 *kw* a -n
+Cantonese	aa	a	vowel	沙 s *aa*
+Cantonese	a	6	vowel	有 j *a* -u
+Cantonese	ee	E	vowel	些 s *ee*
+Cantonese	e	e	vowel	你 n *e* -i
+Cantonese	ii	i	vowel	是 s *ii*
+Cantonese	i	I	vowel	敬 g *i* -ng
+Cantonese	oo	O	vowel	愛 *oo* -y
+Cantonese	o	o	vowel	好 h *o* -u
+Cantonese	uu	u	vowel	夫 f *uu*
+Cantonese	u	U	vowel	風 f *u* -ng
+Cantonese	oe	9	vowel	想 s *oe* -ng
+Cantonese	eo	8	vowel	水 s *eo* -y
+Cantonese	yu	y	vowel	書 s *yu*
+Cantonese	mm	m=	vowel	唔 *mm*
+Cantonese	nng	N=	vowel	五 *nng*
+Cantonese	-i	:i	coda	街 g aa *-i*
+Cantonese	-y	:y	coda	水 s eo *-y*
+Cantonese	-u	:u	coda	教 g aa *-u*
+Cantonese	-m	:m	coda	心 s a *-m*
+Cantonese	-n	:n	coda	山 s aa *-n*
+Cantonese	-ng	:N	coda	送 s u *-ng*
+Cantonese	-p	p}	coda	十 s a *-p*
+Cantonese	-t	t}	coda	一 j a *-t*
+Cantonese	-k	k}	coda	百 b aa *-k*
+Korean	a	6_o	vowel	아 *a*
+Korean	e	e_o	vowel	애 *e*
+Korean	i	i-	vowel	이 *i*
+Korean	eu	M	vowel	으 *eu*
+Korean	o	o_o	vowel	오 *o*
+Korean	u	u	vowel	우 *u*
+Korean	eo	V	vowel	어 *eo*
+Korean	w	w	semivowel	와 *w* a
+Korean	u/	M\	semivowel	의 *u/* i
+Korean	y	j	semivowel	야 *y* a
+Korean	r	4	liquid	라 *r* a
+Korean	b	b	stop	아바 a *b* a
+Korean	P	p	stop	바 *P* a
+Korean	pp	p_t	stop	빠 *pp* a
+Korean	p	ph	stop	파 *p* a
+Korean	d	d	stop	아다 a *d* a
+Korean	T	t	stop	다 *T* a
+Korean	tt	t_t	stop	따 *tt* a
+Korean	t	th	stop	타 *t* a
+Korean	s	s	fricative	사 *s* a
+Korean	ss	s_t	fricative	싸 *ss* a
+Korean	sh	s\	fricative	시 *sh* i
+Korean	ssh	s\_t	fricative	씨 *ssh* i
+Korean	j	dz\	affricate	아자 a *j* a
+Korean	J	ts\	affricate	자 *J* a
+Korean	jj	ts\_t	affricate	짜 *jj* a
+Korean	ch	ts\h	affricate	차 *ch* a
+Korean	g	g	stop	아가 a *g* a
+Korean	K	k	stop	가 *K* a
+Korean	kk	k_t	stop	까 *kk* a
+Korean	k	kh	stop	카 *k* a
+Korean	h	h	fricative	하 *h* a
+Korean	hy	C	fricative	햐 *hy* a
+Korean	l	l	liquid	알 a *l*
+Korean	m	m	nasal	마 *m* a
+Korean	n	n	nasal	나 *n* a
+Korean	ng	:N	coda	앙 a *ng*
+Spanish	a	a-	vowel	*a*m*a*r
+Spanish	e	e_o	vowel	b*e*b*é*
+Spanish	i	i	vowel	t*i*po
+Spanish	o	o_o	vowel	*o*j*o*
+Spanish	u	u	vowel	p*u*ro
+Spanish	W	w	semivowel	c*u*anto
+Spanish	U	u^	coda	ca*u*sa
+Spanish	I	i^	coda	le*y*
+Spanish	Y	j	semivowel	p*i*ano
+Spanish	y	j\	semivowel	*y*o *ll*evo
+Spanish	dj	dZ-	affricate	*y*o *ll*evo (alt)
+Spanish	b	b	stop	*v*ivir
+Spanish	B	B	fricative	vi*v*ir
+Spanish	d	d	stop	*d*edo
+Spanish	D	D	fricative	de*d*o
+Spanish	g	g	stop	*g*riego
+Spanish	G	G	fricative	grie*g*o
+Spanish	k	k	stop	*c*asa
+Spanish	p	p	stop	*p*eso
+Spanish	t	tt	stop	*t*ango
+Spanish	l	l	liquid	hab*l*ar
+Spanish	rr	r	liquid	co*rr*o
+Spanish	r	4	liquid	co*r*o
+Spanish	m	m	nasal	*m*úsica
+Spanish	n	n	nasal	*n*ota
+Spanish	N	N	nasal	ra*n*go
+Spanish	ny	J	nasal	espa*ñ*ol
+Spanish	f	f	fricative	*f*lauta
+Spanish	s	s	fricative	*c*ere*z*a
+Spanish	S	z	fricative	ra*s*go
+Spanish	z	T	fricative	*c*ere*z*a (alt)
+Spanish	sh	S	fricative	*sh*ow
+Spanish	ch	tS	affricate	*ch*ispa
+Spanish	j	x	fricative	o*j*o
+Spanish	h	h	fricative	lo*s* gato*s* (alt)
+German	a	a	vowel	N*a*chtf*ah*rt
+German	oe	2	vowel	sch*ö*n
+German	er	6	vowel	Op*er*
+German	OE	9	vowel	K*ö*ln
+German	<	@	vowel	B*e*schlag
+German	e	e_r	vowel	S*ee*pf*e*rdchen
+German	E	E	vowel	*E*rz*ä*hler
+German	i	i	vowel	L*ie*dt*i*tel
+German	I	I	vowel	b*i*tte
+German	o	o	vowel	*o*der
+German	O	O	vowel	v*o*ll
+German	u	u	vowel	F*u*ß
+German	U	U	vowel	St*u*nde
+German	ue	y	vowel	*ü*ber
+German	UE	Y	vowel	sch*ü*tzen
+German	-r	:6	coda	vo*r*
+German	b	b	stop	a*b*er
+German	d	d	stop	o*d*er
+German	g	g	stop	Lü*g*e
+German	k	kh	stop	*k*lu*g*
+German	p	ph	stop	*P*ack
+German	t	th	stop	*Th*ea*t*er*t*ag
+German	l	l	liquid	*L*iebe
+German	m	m	nasal	*M*aus
+German	n	n	nasal	fü*n*f
+German	ng	N	nasal	la*ng*
+German	ch	C	fricative	ri*ch*ti*g*
+German	j	j	semivowel	*J*acke
+German	f	f	fricative	*f*ade
+German	h	h	fricative	*H*armonie
+German	R	R	fricative	*R*ost
+German	r	X	fricative	T*r*eppe
+German	pf	pf	affricate	*Pf*irsiche
+German	s	s	fricative	Hau*s*stra*ß*e
+German	S	Sw	fricative	*S*par*sch*wein
+German	tS	tSw	affricate	*Tsch*üss
+German	ts	ts	affricate	*Z*usa*tz*
+German	w	v	fricative	*W*ächter
+German	kh	x	fricative	Bu*ch*
+German	Z	Zw	fricative	Gara*g*e
+German	dZ	dZw	affricate	*J*eans
+German	z	z	fricative	*s*auber
+German	eu	Oy	diphthong	h*eu*te
+German	au	aU	diphthong	L*au*t
+German	ei	ai	diphthong	G*ei*ge
+Portuguese	a	a	vowel	*a*c*á*cia
+Portuguese	ae	{	vowel	c*a*t (alt)
+Portuguese	-a	6	vowel	aj*a*
+Portuguese	eh	E	vowel	p*é*
+Portuguese	e	e	vowel	*e*xp*e*riência
+Portuguese	i	i	vowel	*i*n*í*c*i*o
+Portuguese	oh	O	vowel	fof*o*ca
+Portuguese	o	o	vowel	d*o*d*ô*
+Portuguese	u	u	vowel	t*u*
+Portuguese	an	6~	vowel	am*a*nh*ã*
+Portuguese	en	e~	vowel	*en*tro
+Portuguese	in	i~	vowel	v*im*
+Portuguese	on	o~	vowel	s*om*
+Portuguese	un	u~	vowel	m*un*do
+Portuguese	p	p	stop	*p*ai
+Portuguese	b	b	stop	*b*ato
+Portuguese	t	t	stop	mon*t*anha
+Portuguese	d	d	stop	*d*ar
+Portuguese	k	k	stop	*c*ava*qu*inho
+Portuguese	g	g	stop	*g*a*gu*eira
+Portuguese	kw	kw	stop	*qu*atro
+Portuguese	gw	gw	stop	*gu*axinim
+Portuguese	f	f	fricative	*f*ala
+Portuguese	v	v	fricative	*v*ila
+Portuguese	s	s	fricative	*s*u*c*e*ss*ão
+Portuguese	z	z	fricative	mú*s*ica
+Portuguese	ch	S	fricative	*ch*uva
+Portuguese	j	Z	fricative	lo*j*a
+Portuguese	m	m	nasal	*m*ato
+Portuguese	n	n	nasal	*n*ari*n*a
+Portuguese	-n	N	nasal	ma*n*ga
+Portuguese	nh	j~_r	nasal	so*nh*o
+Portuguese	l	l	liquid	*l*ero-*l*ero
+Portuguese	lh	L	liquid	a*lh*o
+Portuguese	r	4	liquid	p*r*ato
+Portuguese	R	h	fricative	*r*eco*rr*ente
+Portuguese	-r	r\	liquid	amo*r* (alt)
+Portuguese	rr	r	liquid	*r*eco*rr*ente (alt)
+Portuguese	H	:X	coda	amo*r*
+Portuguese	w	w	semivowel	qua*l*
+Portuguese	y	j	semivowel	bo*i*a
+Portuguese	wn	w~	coda	sã*o*
+Portuguese	yn	j~	coda	be*m*
+Portuguese	tch	tS	affricate	presen*t*e
+Portuguese	dj	dZ	affricate	gran*d*e
+Italian	a	a	vowel	c*a*s*a*
+Italian	e	e_r	vowel	stell*e*
+Italian	E	E	vowel	b*e*ne
+Italian	i	i	vowel	viol*i*no
+Italian	o	o	vowel	*o*mbra
+Italian	O	O	vowel	par*o*la
+Italian	u	u	vowel	t*u*tto
+Italian	b	b	stop	*b*allata
+Italian	d	d	stop	*d*are
+Italian	dz	dz	affricate	*z*ero
+Italian	dZ	dZ	affricate	*g*emma
+Italian	f	f	fricative	*f*antasma
+Italian	g	g	stop	*g*are
+Italian	k	k	stop	*c*asa
+Italian	l	l	liquid	*l*etto
+Italian	L	L	liquid	fi*gl*io
+Italian	m	m	nasal	*m*a*m**m*a
+Italian	n	n	nasal	i*n*vece
+Italian	J	J	nasal	ba*gn*o
+Italian	p	p	stop	*p*apà
+Italian	r	r	liquid	te*r**r*a
+Italian	s	s	fricative	*s*ali
+Italian	S	S	fricative	fa*sc*e
+Italian	t	t	stop	*t*ale
+Italian	ts	ts	affricate	gra*z*ia
+Italian	tS	tS	affricate	*ci*ao
+Italian	v	v	fricative	a*v*are
+Italian	z	z	fricative	ca*s*o
+Italian	j	j	semivowel	*i*one
+Italian	w	w	semivowel	*u*omo
+French	a	a+	vowel	p*a*s
+French	e	e	vowel	d*é*jeun*er*
+French	e-	E	vowel	cl*ai*r*e*tte
+French	x	@	vowel	c*e*
+French	i	i	vowel	d*î*ner*ie*
+French	o	o	vowel	*au*t*o*
+French	o-	O+	vowel	s*o*tte
+French	eu-	9	vowel	j*eu*ne
+French	eu	2	vowel	y*eux*
+French	ou	u	vowel	*où*
+French	u	y_o	vowel	t*u*
+French	in	E~	vowel	br*in*
+French	an	A~	vowel	s*an*s
+French	on	O~	vowel	s*on*
+French	y	j	semivowel	*y*eux
+French	U	H	semivowel	n*u*ire
+French	w	w	semivowel	*ou*i
+French	b	b	stop	*b*oue
+French	d	d	stop	*d*ais
+French	f	f	fricative	*f*ranco*ph*one
+French	g	g	stop	*g*ain
+French	k	k	stop	a*c*ousti*qu*e
+French	l	l	liquid	i*l*
+French	m	m	nasal	*m*anger
+French	n	n	nasal	co*nn*exion
+French	gn	J	nasal	oi*gn*on
+French	N	N	nasal	campi*ng*
+French	p	p	stop	*p*omme
+French	R	R	fricative	*r*ester
+French	r	X	fricative	t*r*ois
+French	r,	R_o	liquid	Pa*r*is (alt)
+French	s	s	fricative	re*ss*u*sc*ita*t*ion
+French	ch	S	fricative	*ch*er
+French	t	t	stop	es*th*é*t*ique
+French	tch	tS	affricate	caou*tch*ouc
+French	v	v	fricative	*v*al*v*e
+French	z	z	fricative	*z*èbre
+French	j	Z	fricative	*j*u*g*ement
+French	dj	dZ	affricate	a*dj*onction

@@ -1,0 +1,302 @@
+# Mandarin frontend lexicon: word<TAB>pinyin-with-tone-number
+# Standard Putonghua neutral-tone / polyphone readings, validated against the BZNSYP
+# *training* split majority only (no dev/test data used).
+得克萨斯	de2 ke4 sa4 si1
+说得过去	shuo1 de2 guo4 qu5
+不得不	bu4 de2 bu4
+不得已	bu4 de2 yi3
+女孩子	nv3 hai2 zi5
+女朋友	nv3 peng2 you5
+子公司	zi3 gong1 si1
+子午线	zi3 wu3 xian4
+子目录	zi3 mu4 lu4
+子程序	zi3 cheng2 xu4
+子系统	zi3 xi4 tong3
+对不起	dui4 bu4 qi5
+对得起	dui4 de5 qi5
+小伙子	xiao3 huo3 zi5
+小孩子	xiao3 hai2 zi5
+小朋友	xiao3 peng2 you5
+少不得	shao4 bu4 de5
+巴不得	ba1 bu4 de5
+怨不得	yuan4 bu4 de5
+怪不得	guai4 bu4 de2
+恨不得	hen4 bu4 de2
+来得及	lai2 de5 ji2
+由不得	you2 bu4 de5
+男孩子	nan2 hai2 zi5
+男朋友	nan2 peng2 you5
+看得起	kan4 de5 qi5
+老太太	lao3 tai4 tai5
+老婆婆	lao3 po2 po5
+舍不得	she3 bu4 de5
+过得去	guo4 de5 qu5
+丈夫	zhang4 fu5
+上头	shang4 tou5
+下头	xia4 tou5
+不得	bu4 de2
+不累	bu4 lei4
+东西	dong1 xi5
+丫头	ya1 tou5
+乐乐	le4 le5
+事情	shi4 qing5
+亲戚	qin1 qi5
+人们	ren2 men5
+休息	xiu1 xi5
+伯伯	bo2 bo5
+伺候	ci4 hou5
+位置	wei4 zhi5
+使得	shi3 de2
+便宜	pian2 yi5
+值得	zhi2 de2
+儿子	er2 zi5
+先生	xian1 sheng5
+免得	mian3 de5
+公公	gong1 gong5
+公子	gong1 zi3
+关系	guan1 xi5
+刀子	dao1 zi5
+分子	fen4 zi3
+分得	fen1 de2
+利索	li4 suo5
+前头	qian2 tou5
+勺子	shao2 zi5
+包子	bao1 zi5
+厉害	li4 hai5
+原子	yuan2 zi3
+叔叔	shu1 shu5
+取得	qu3 de2
+叶子	ye4 zi5
+合同	he2 tong5
+后头	hou4 tou5
+君子	jun1 zi3
+含糊	han2 hu5
+哆嗦	duo1 suo5
+哥哥	ge1 ge5
+唠叨	lao2 dao5
+商量	shang1 liang5
+啰唆	luo1 suo5
+喇叭	la3 ba5
+喉咙	hou2 long5
+嘀咕	di2 gu5
+嘟囔	du1 nang5
+嘴巴	zui3 ba5
+困难	kun4 nan5
+坐坐	zuo4 zuo5
+外头	wai4 tou5
+外甥	wai4 sheng5
+太太	tai4 tai5
+太子	tai4 zi3
+太阳	tai4 yang5
+夫人	fu1 ren5
+夺得	duo2 de2
+女子	nv3 zi3
+奶奶	nai3 nai5
+妈妈	ma1 ma5
+妞妞	niu1 niu5
+妹妹	mei4 mei5
+妻子	qi1 zi3
+姐姐	jie3 jie5
+姑娘	gu1 niang5
+姑爷	gu1 ye5
+姥姥	lao3 lao5
+姥爷	lao3 ye5
+姨夫	yi2 fu5
+娃娃	wa2 wa5
+娜娜	na4 na5
+婆婆	po2 po5
+婶婶	shen3 shen5
+子代	zi3 dai4
+子句	zi3 ju4
+子叶	zi3 ye4
+子嗣	zi3 si4
+子夜	zi3 ye4
+子女	zi3 nv3
+子孙	zi3 sun1
+子实	zi3 shi2
+子弟	zi3 di4
+子弹	zi3 dan4
+子房	zi3 fang2
+子时	zi3 shi2
+子民	zi3 min2
+子爵	zi3 jue2
+子贡	zi3 gong4
+子集	zi3 ji2
+孔子	kong3 zi3
+孟子	meng4 zi3
+孩子	hai2 zi5
+宝宝	bao3 bao5
+客气	ke4 qi5
+家伙	jia1 huo5
+尝尝	chang2 chang5
+屁股	pi4 gu5
+巴掌	ba1 zhang5
+师傅	shi1 fu5
+帐篷	zhang4 peng5
+帽子	mao4 zi5
+应得	ying1 de2
+应酬	ying4 chou5
+弟弟	di4 di5
+张罗	zhang1 luo5
+得体	dei2 ti3
+得便	de2 bian4
+得分	de2 fen1
+得到	de2 dao4
+得劲	de2 jin4
+得奖	de2 jiang3
+得宠	de2 chong3
+得当	dei2 dang4
+得志	de2 zhi4
+得悉	de2 xi1
+得意	de2 yi4
+得手	de2 shou3
+得救	de2 jiu4
+得法	de2 fa3
+得病	de2 bing4
+得益	de2 yi4
+得知	de2 zhi1
+得空	de2 kong4
+得罪	de2 zui4
+得胜	de2 sheng4
+得逞	de2 cheng3
+得闲	de2 xian2
+忙活	mang2 huo5
+念叨	nian4 dao5
+念头	nian4 tou5
+意思	yi4 si5
+意识	yi4 shi5
+懂得	dong3 de2
+懒得	lan3 de5
+房子	fang2 zi5
+所得	suo3 de2
+才子	cai2 zi3
+打听	da3 ting5
+打量	da3 liang5
+找找	zhao3 zhao5
+折腾	zhe1 teng5
+护士	hu4 shi5
+拔得	ba2 de2
+拳头	quan2 tou5
+指头	zhi3 tou5
+指甲	zhi3 jia5
+收拾	shou1 shi5
+日子	ri4 zi5
+明白	ming2 bai5
+星星	xing1 xing5
+显得	xian3 de5
+晓得	xiao3 de5
+暖和	nuan3 he5
+月亮	yue4 liang5
+朋友	peng2 you5
+木头	mu4 tou5
+李子	li3 zi5
+杯子	bei1 zi5
+松子	song1 zi3
+枕头	zhen3 tou5
+果子	guo3 zi5
+查查	cha2 cha5
+柿子	shi4 zi5
+栅栏	zha4 lan5
+栗子	li4 zi5
+样子	yang4 zi5
+核桃	he2 tao5
+桃子	tao2 zi5
+桌子	zhuo1 zi5
+梨子	li2 zi5
+棺材	guan1 cai5
+椅子	yi3 zi5
+橘子	ju2 zi5
+歇歇	xie1 xie5
+泥鳅	ni2 qiu5
+消息	xiao1 xi5
+漂亮	piao4 liang5
+热闹	re4 nao5
+照顾	zhao4 gu5
+父亲	fu4 qin5
+爷爷	ye2 ye5
+爸爸	ba4 ba5
+爹爹	die1 die5
+状元	zhuang4 yuan5
+猩猩	xing1 xing5
+王子	wang2 zi3
+玩玩	wan2 wan5
+玻璃	bo1 li5
+琵琶	pi2 pa5
+瓜子	gua1 zi5
+瓶子	ping2 zi5
+电子	dian4 zi3
+男人	nan2 ren5
+男子	nan2 zi3
+盒子	he2 zi5
+盘子	pan2 zi5
+盘缠	pan2 chan5
+省得	sheng3 de5
+眉头	mei2 tou5
+眉毛	mei2 mao5
+看看	kan4 kan5
+眼睛	yan3 jing5
+知识	zhi1 shi5
+石头	shi2 tou5
+笑笑	xiao4 xiao5
+笑话	xiao4 hua5
+筷子	kuai4 zi5
+算盘	suan4 pan5
+粮食	liang2 shi5
+糊涂	hu2 tu5
+绳子	sheng2 zi5
+罐头	guan4 tou5
+老婆	lao3 po5
+耳朵	er3 duo5
+聊聊	liao2 liao5
+聪明	cong1 ming5
+肚子	du3 zi5
+胳膊	ge1 bo5
+脑袋	nao3 dai5
+脖子	bo2 zi5
+舅妈	jiu4 ma5
+舅子	jiu4 zi3
+舅舅	jiu4 jiu5
+舌头	she2 tou5
+舍得	she3 de2
+舒服	shu1 fu5
+茄子	qie2 zi5
+获得	huo4 de2
+菩萨	pu2 sa5
+萝卜	luo2 bo5
+葡萄	pu2 tao5
+葫芦	hu2 lu5
+衣服	yi1 fu5
+袋子	dai4 zi5
+袜子	wa4 zi5
+裙子	qun2 zi5
+裤子	ku4 zi5
+觉得	jue2 de5
+认得	ren4 de5
+认识	ren4 shi5
+记得	ji4 de5
+试试	shi4 shi5
+说说	shuo1 shuo5
+谈谈	tan2 tan5
+谢谢	xie4 xie5
+豆腐	dou4 fu5
+赢得	ying2 de2
+车子	che1 zi5
+部分	bu4 fen5
+里头	li3 tou5
+量子	liang4 zi3
+钉子	ding1 zi5
+铲子	chan3 zi5
+镜子	jing4 zi5
+问问	wen4 wen5
+难得	nan2 de2
+鞋子	xie2 zi5
+风筝	feng1 zheng5
+饺子	jiao3 zi5
+馄饨	hun2 tun5
+馒头	man2 tou5
+马虎	ma3 hu5
+骆驼	luo4 tuo5
+骨头	gu3 tou5
+麻利	ma2 li5
+麻烦	ma2 fan5
+鼻子	bi2 zi5

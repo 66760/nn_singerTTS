@@ -1,0 +1,56 @@
+{
+  "f0_offsets": {
+    "zh": 58.734092712402344,
+    "en": 55.58341979980469
+  },
+  "duration_dev": {
+    "log_huber": 0.017986365670731044,
+    "dur_mae_ms": 28.963411331176758,
+    "dur_median_ms": 19.436777114868164,
+    "dur_rel_mae": 0.13789258897304535,
+    "units": 30441,
+    "epoch": 13
+  },
+  "frame_dev": {
+    "f0_rmse_cents": 324.9995422363281,
+    "f0_mae_cents": 245.03659057617188,
+    "loud_mae_db": 3.2852888107299805,
+    "breath_mae": 0.1476375013589859,
+    "voicing_f1": 0.9590977793658378,
+    "voicing_acc": 0.9249350222567443,
+    "frames": 669460,
+    "f0_bce": 2.223042298931703,
+    "voicing_bce": 0.1830840197553822,
+    "loud_bce": 2.6231728617782015,
+    "breath_bce": 0.4771766670144616,
+    "epoch": 6,
+    "score": 3.7170854148405494
+  },
+  "seconds": 2129.2,
+  "encoder_cfg": {
+    "phone_dim": 32,
+    "lang_dim": 8,
+    "tone_dim": 8,
+    "pos_dim": 8,
+    "pause_dim": 4,
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.12
+  },
+  "decoder_cfg": {
+    "unit_dim": 256,
+    "phone_dim": 32,
+    "lang_dim": 8,
+    "tone_dim": 8,
+    "hidden": 128,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "dropout": 0.08
+  }
+}

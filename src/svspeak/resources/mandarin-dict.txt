@@ -1,0 +1,716 @@
+zhi zh ir
+chi ch ir
+shi sh ir
+ri r ir
+zi z iz
+ci c iz
+si s iz
+ba b a
+pa p a
+ma m a
+fa f a
+da d a
+ta t a
+na n a
+la l a
+ga g a
+ka k a
+ha h a
+zha zh a
+cha ch a
+sha sh a
+ra r a
+za z a
+ca c a
+sa s a
+bo b uo
+po p uo
+mo m uo
+fo f uo
+do d o/
+to t o/
+no n o/
+lo l o/
+go g o/
+ko k o/
+ho h o/
+zho zh o/
+cho ch o/
+sho sh o/
+ro r o/
+zo z o/
+co c o/
+so s o/
+be b e
+pe p e
+me m e
+fe f e
+de d e
+te t e
+ne n e
+le l e
+ge g e
+ke k e
+he h e
+zhe zh e
+che ch e
+she sh e
+re r e
+ze z e
+ce c e
+se s e
+bai b a -i
+pai p a -i
+mai m a -i
+fai f a -i
+dai d a -i
+tai t a -i
+nai n a -i
+lai l a -i
+gai g a -i
+kai k a -i
+hai h a -i
+zhai zh a -i
+chai ch a -i
+shai sh a -i
+rai r a -i
+zai z a -i
+cai c a -i
+sai s a -i
+bei b ee -i
+pei p ee -i
+mei m ee -i
+fei f ee -i
+dei d ee -i
+tei t ee -i
+nei n ee -i
+lei l ee -i
+gei g ee -i
+kei k ee -i
+hei h ee -i
+zhei zh ee -i
+chei ch ee -i
+shei sh ee -i
+rei r ee -i
+zei z ee -i
+cei c ee -i
+sei s ee -i
+bao b ao
+pao p ao
+mao m ao
+fao f ao
+dao d ao
+tao t ao
+nao n ao
+lao l ao
+gao g ao
+kao k ao
+hao h ao
+zhao zh ao
+chao ch ao
+shao sh ao
+rao r ao
+zao z ao
+cao c ao
+sao s ao
+bou b ou
+pou p ou
+mou m ou
+fou f ou
+dou d ou
+tou t ou
+nou n ou
+lou l ou
+gou g ou
+kou k ou
+hou h ou
+zhou zh ou
+chou ch ou
+shou sh ou
+rou r ou
+zou z ou
+cou c ou
+sou s ou
+ban b a -n
+pan p a -n
+man m a -n
+fan f a -n
+dan d a -n
+tan t a -n
+nan n a -n
+lan l a -n
+gan g a -n
+kan k a -n
+han h a -n
+zhan zh a -n
+chan ch a -n
+shan sh a -n
+ran r a -n
+zan z a -n
+can c a -n
+san s a -n
+ben b e/ -n
+pen p e/ -n
+men m e/ -n
+fen f e/ -n
+den d e/ -n
+ten t e/ -n
+nen n e/ -n
+len l e/ -n
+gen g e/ -n
+ken k e/ -n
+hen h e/ -n
+zhen zh e/ -n
+chen ch e/ -n
+shen sh e/ -n
+ren r e/ -n
+zen z e/ -n
+cen c e/ -n
+sen s e/ -n
+bang b aa ng
+pang p aa ng
+mang m aa ng
+fang f aa ng
+dang d aa ng
+tang t aa ng
+nang n aa ng
+lang l aa ng
+gang g aa ng
+kang k aa ng
+hang h aa ng
+zhang zh aa ng
+chang ch aa ng
+shang sh aa ng
+rang r aa ng
+zang z aa ng
+cang c aa ng
+sang s aa ng
+beng b e/ ng
+peng p e/ ng
+meng m e/ ng
+feng f e/ ng
+deng d e/ ng
+teng t e/ ng
+neng n e/ ng
+leng l e/ ng
+geng g e/ ng
+keng k e/ ng
+heng h e/ ng
+zheng zh e/ ng
+cheng ch e/ ng
+sheng sh e/ ng
+reng r e/ ng
+zeng z e/ ng
+ceng c e/ ng
+seng s e/ ng
+bi b i
+pi p i
+mi m i
+fi f i
+di d i
+ti t i
+ni n i
+li l i
+gi g i
+ki k i
+hi h i
+ji j i
+qi q i
+xi x i
+bia b ia
+pia p ia
+mia m ia
+fia f ia
+dia d ia
+tia t ia
+nia n ia
+lia l ia
+gia g ia
+kia k ia
+hia h ia
+jia j ia
+qia q ia
+xia x ia
+bio b iao
+pio p iao
+mio m iao
+fio f iao
+dio d iao
+tio t iao
+nio n iao
+lio l iao
+gio g iao
+kio k iao
+hio h iao
+jio j iao
+qio q iao
+xio x iao
+bie b ie
+pie p ie
+mie m ie
+fie f ie
+die d ie
+tie t ie
+nie n ie
+lie l ie
+gie g ie
+kie k ie
+hie h ie
+jie j ie
+qie q ie
+xie x ie
+biai b ia -i
+piai p ia -i
+miai m ia -i
+fiai f ia -i
+diai d ia -i
+tiai t ia -i
+niai n ia -i
+liai l ia -i
+giai g ia -i
+kiai k ia -i
+hiai h ia -i
+jiai j ia -i
+qiai q ia -i
+xiai x ia -i
+biao b iao
+piao p iao
+miao m iao
+fiao f iao
+diao d iao
+tiao t iao
+niao n iao
+liao l iao
+giao g iao
+kiao k iao
+hiao h iao
+jiao j iao
+qiao q iao
+xiao x iao
+biu b iu
+piu p iu
+miu m iu
+fiu f iu
+diu d iu
+tiu t iu
+niu n iu
+liu l iu
+giu g iu
+kiu k iu
+hiu h iu
+jiu j iu
+qiu q iu
+xiu x iu
+bian b iae -n
+pian p iae -n
+mian m iae -n
+fian f iae -n
+dian d iae -n
+tian t iae -n
+nian n iae -n
+lian l iae -n
+gian g iae -n
+kian k iae -n
+hian h iae -n
+jian j iae -n
+qian q iae -n
+xian x iae -n
+bin b i -n
+pin p i -n
+min m i -n
+fin f i -n
+din d i -n
+tin t i -n
+nin n i -n
+lin l i -n
+gin g i -n
+kin k i -n
+hin h i -n
+jin j i -n
+qin q i -n
+xin x i -n
+biang b iaa ng
+piang p iaa ng
+miang m iaa ng
+fiang f iaa ng
+diang d iaa ng
+tiang t iaa ng
+niang n iaa ng
+liang l iaa ng
+giang g iaa ng
+kiang k iaa ng
+hiang h iaa ng
+jiang j iaa ng
+qiang q iaa ng
+xiang x iaa ng
+bing b i ng
+ping p i ng
+ming m i ng
+fing f i ng
+ding d i ng
+ting t i ng
+ning n i ng
+ling l i ng
+ging g i ng
+king k i ng
+hing h i ng
+jing j i ng
+qing q i ng
+xing x i ng
+bu b u
+pu p u
+mu m u
+fu f u
+du d u
+tu t u
+nu n u
+lu l u
+gu g u
+ku k u
+hu h u
+ju j v
+qu q v
+xu x v
+zhu zh u
+chu ch u
+shu sh u
+ru r u
+zu z u
+cu c u
+su s u
+bua b ua
+pua p ua
+mua m ua
+fua f ua
+dua d ua
+tua t ua
+nua n ua
+lua l ua
+gua g ua
+kua k ua
+hua h ua
+jua j ua
+qua q ua
+xua x ua
+zhua zh ua
+chua ch ua
+shua sh ua
+rua r ua
+zua z ua
+cua c ua
+sua s ua
+buo b uo
+puo p uo
+muo m uo
+fuo f uo
+duo d uo
+tuo t uo
+nuo n uo
+luo l uo
+guo g uo
+kuo k uo
+huo h uo
+juo j uo
+quo q uo
+xuo x uo
+zhuo zh uo
+chuo ch uo
+shuo sh uo
+ruo r uo
+zuo z uo
+cuo c uo
+suo s uo
+buai b ua -i
+puai p ua -i
+muai m ua -i
+fuai f ua -i
+duai d ua -i
+tuai t ua -i
+nuai n ua -i
+luai l ua -i
+guai g ua -i
+kuai k ua -i
+huai h ua -i
+juai j ua -i
+quai q ua -i
+xuai x ua -i
+zhuai zh ua -i
+chuai ch ua -i
+shuai sh ua -i
+ruai r ua -i
+zuai z ua -i
+cuai c ua -i
+suai s ua -i
+bui b ue -i
+pui p ue -i
+mui m ue -i
+fui f ue -i
+dui d ue -i
+tui t ue -i
+nui n ue -i
+lui l ue -i
+gui g ue -i
+kui k ue -i
+hui h ue -i
+jui j ue -i
+qui q ue -i
+xui x ue -i
+zhui zh ue -i
+chui ch ue -i
+shui sh ue -i
+rui r ue -i
+zui z ue -i
+cui c ue -i
+sui s ue -i
+buan b ua -n
+puan p ua -n
+muan m ua -n
+fuan f ua -n
+duan d ua -n
+tuan t ua -n
+nuan n ua -n
+luan l ua -n
+guan g ua -n
+kuan k ua -n
+huan h ua -n
+juan j va -n
+quan q va -n
+xuan x va -n
+zhuan zh ua -n
+chuan ch ua -n
+shuan sh ua -n
+ruan r ua -n
+zuan z ua -n
+cuan c ua -n
+suan s ua -n
+bun b ue/ -n
+pun p ue/ -n
+mun m ue/ -n
+fun f ue/ -n
+dun d ue/ -n
+tun t ue/ -n
+nun n ue/ -n
+lun l ue/ -n
+gun g ue/ -n
+kun k ue/ -n
+hun h ue/ -n
+jun j ve -n
+qun q ve -n
+xun x ve -n
+zhun zh ue/ -n
+chun ch ue/ -n
+shun sh ue/ -n
+run r ue/ -n
+zun z ue/ -n
+cun c ue/ -n
+sun s ue/ -n
+buang b uaa ng
+puang p uaa ng
+muang m uaa ng
+fuang f uaa ng
+duang d uaa ng
+tuang t uaa ng
+nuang n uaa ng
+luang l uaa ng
+guang g uaa ng
+kuang k uaa ng
+huang h uaa ng
+juang j uaa ng
+quang q uaa ng
+xuang x uaa ng
+zhuang zh uaa ng
+chuang ch uaa ng
+shuang sh uaa ng
+ruang r uaa ng
+zuang z uaa ng
+cuang c uaa ng
+suang s uaa ng
+bong b o ng
+pong p o ng
+mong m o ng
+fong f o ng
+dong d o ng
+tong t o ng
+nong n o ng
+long l o ng
+gong g o ng
+kong k o ng
+hong h o ng
+zhong zh o ng
+chong ch o ng
+shong sh o ng
+rong r o ng
+zong z o ng
+cong c o ng
+song s o ng
+bv b v
+byu b v
+pv p v
+pyu p v
+mv m v
+myu m v
+fv f v
+fyu f v
+dv d v
+dyu d v
+tv t v
+tyu t v
+nv n v
+nyu n v
+lv l v
+lyu l v
+gv g v
+gyu g v
+kv k v
+kyu k v
+hv h v
+hyu h v
+jv j v
+jyu j v
+qv q v
+qyu q v
+xv x v
+xyu x v
+zhv zh v
+zhyu zh v
+chv ch v
+chyu ch v
+shv sh v
+shyu sh v
+rv r v
+ryu r v
+zv z v
+zyu z v
+cv c v
+cyu c v
+sv s v
+syu s v
+bve b ve
+bue b ve
+pve p ve
+pue p ve
+mve m ve
+mue m ve
+fve f ve
+fue f ve
+dve d ve
+due d ve
+tve t ve
+tue t ve
+nve n ve
+nue n ve
+lve l ve
+lue l ve
+gve g ve
+gue g ve
+kve k ve
+kue k ve
+hve h ve
+hue h ve
+jve j ve
+jue j ve
+qve q ve
+que q ve
+xve x ve
+xue x ve
+zhve zh ve
+zhue zh ve
+chve ch ve
+chue ch ve
+shve sh ve
+shue sh ve
+rve r ve
+rue r ve
+zve z ve
+zue z ve
+cve c ve
+cue c ve
+sve s ve
+sue s ve
+biong b io ng
+piong p io ng
+miong m io ng
+fiong f io ng
+diong d io ng
+tiong t io ng
+niong n io ng
+liong l io ng
+giong g io ng
+kiong k io ng
+hiong h io ng
+jiong j io ng
+qiong q io ng
+xiong x io ng
+zhiong zh io ng
+chiong ch io ng
+shiong sh io ng
+riong r io ng
+ziong z io ng
+ciong c io ng
+siong s io ng
+a a
+o o/
+e e
+ai a -i
+ei ee -i
+ao ao
+ou ou
+an a -n
+en e/ -n
+ang aa ng
+ong o ng
+eng e/ ng
+er a -r
+i i
+u u
+v v
+yi i
+wu u
+yu v
+ya y ia
+ia y ia
+yo y iao
+io y iao
+ye y ie
+ie y ie
+yai y ia -i
+iai y ia -i
+yao y iao
+iao y iao
+you y iu
+iou y iu
+yan y iae -n
+ian y iae -n
+yin y i -n
+in y i -n
+yang y iaa ng
+iang y iaa ng
+ying y i ng
+ing y i ng
+wa w ua
+ua w ua
+wo w uo
+uo w uo
+wai w ua -i
+uai w ua -i
+wei w ue -i
+wui w ue -i
+ui w ue -i
+wan w ua -n
+uan w ua -n
+wen w ue/ -n
+uen w ue/ -n
+wang w uaa ng
+uang w uaa ng
+weng w ue/ ng
+wong w o ng
+yue y ve
+ue y ve
+yve y ve
+ve y ve
+yuan y va -n
+van y va -n
+yun y ve -n
+vn y ve -n
+yong y io ng
+iong y io ng

@@ -1,0 +1,6 @@
+PySide6>=6.5
+numpy>=1.24
+torch>=2.1
+soundfile>=0.12
+pypinyin>=0.50
+Pillow>=9.0

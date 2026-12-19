@@ -1,0 +1,30 @@
+{
+  "zh": {
+    "f0_rmse_cents_model": 241.1,
+    "f0_rmse_cents_constant_baseline": 406.3,
+    "rmse_reduction_pct": 40.7,
+    "pearson_r": 0.807,
+    "pred_std_cents": 354.2,
+    "target_std_cents": 406.3,
+    "voiced_frames": 192498,
+    "test_utterances": 582,
+    "f0_offsets_midi": {
+      "zh": 58.734092712402344,
+      "en": 55.58341979980469
+    }
+  },
+  "en": {
+    "f0_rmse_cents_model": 353.3,
+    "f0_rmse_cents_constant_baseline": 413.5,
+    "rmse_reduction_pct": 14.6,
+    "pearson_r": 0.526,
+    "pred_std_cents": 255.1,
+    "target_std_cents": 412.8,
+    "voiced_frames": 427014,
+    "test_utterances": 805,
+    "f0_offsets_midi": {
+      "zh": 58.734092712402344,
+      "en": 55.58341979980469
+    }
+  }
+}
