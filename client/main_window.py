@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 
 from . import __version__, paths, theme
 from .paths import APP_NAME, APP_TITLE, DEFAULT_OUT_DIR, MODEL_PATH, ROOT, sanitize_filename
+from .synthv1 import open_in_synthv1
 from .widgets import ContourWidget, ParamRow, WaveformWidget
 from .worker import TaskThread
 
@@ -98,6 +99,7 @@ class MainWindow(QMainWindow):
         self._task_render = False
         self._current: dict | None = None
         self._svp_path: Path | None = None
+        self._sv1_path: Path | None = None
         self._wav_path: Path | None = None
 
         self.setWindowTitle(APP_TITLE)
@@ -160,8 +162,8 @@ class MainWindow(QMainWindow):
 
         root.addWidget(self._build_result_card())
         footer = QLabel(
-            f"nn_singerTTS Client v{__version__}  ·  127.0 万参数本地小模型  ·  .svp 由本机正版 SynthV Studio 2 Pro 渲染  ·  "
-            "最终听感请在 SynthV 中导出后自行确认"
+            f"nn_singerTTS Client v{__version__}  ·  127.0 万参数本地小模型  ·  .svp 可在 SynthV Studio 2 / 1 中打开并导出  ·  "
+            "最终听感请在 SynthV 中确认"
         )
         footer.setObjectName("CardHint")
         footer.setAlignment(Qt.AlignHCenter)
@@ -503,22 +505,33 @@ class MainWindow(QMainWindow):
         self.btn_generate.setObjectName("PrimaryButton")
         self.btn_generate.setCursor(Qt.PointingHandCursor)
         self.btn_generate.setMinimumHeight(42)
-        self.btn_generate.setToolTip("生成 .svp、计划 JSON 与 TTS 工程，不启动 SynthV（Ctrl+Enter）")
+        self.btn_generate.setToolTip("生成 SV2 .svp（同时写出 SV1 兼容版）、计划 JSON 与 TTS 工程，不启动 SynthV（Ctrl+Enter）")
         self.btn_generate.clicked.connect(lambda: self._start(render=False))
         lay.addWidget(self.btn_generate)
 
-        self.btn_open_sv = QPushButton("在 SynthV 中打开")
+        self.btn_open_sv = QPushButton("在 SynthV 2 中打开")
         self.btn_open_sv.setObjectName("SecondaryButton")
         self.btn_open_sv.setCursor(Qt.PointingHandCursor)
         self.btn_open_sv.setMinimumHeight(32)
         self.btn_open_sv.setToolTip(
-            "用默认程序打开已生成的 .svp；在 SynthV 里选择你已安装/想用的虚拟歌姬（本客户端不预设、不选择声库）。"
+            "用默认程序打开已生成的 SV2 .svp；在 SynthV 里选择你已安装/想用的虚拟歌姬（本客户端不预设、不选择声库）。"
         )
         self.btn_open_sv.clicked.connect(self._open_in_synthv)
         lay.addWidget(self.btn_open_sv)
 
+        self.btn_open_sv1 = QPushButton("在 SynthV 1 中打开")
+        self.btn_open_sv1.setObjectName("SecondaryButton")
+        self.btn_open_sv1.setCursor(Qt.PointingHandCursor)
+        self.btn_open_sv1.setMinimumHeight(32)
+        self.btn_open_sv1.setToolTip(
+            "通过桌面上的 SynthV 1 快捷方式打开兼容版工程（<名字>_sv1.svp）。"
+            "SV1 不支持 Rap 音符，此版本使用 singing 音符且不加诗岸 +55 音分补偿；SV2 工程不受影响。"
+        )
+        self.btn_open_sv1.clicked.connect(self._open_in_synthv1)
+        lay.addWidget(self.btn_open_sv1)
+
         hint = QLabel(
-            "Ctrl+Enter 生成 .svp 工程 · 第一个音符从 1.0 s 开始\n"
+            "Ctrl+Enter 生成 .svp（同时写出 SV1 兼容版）· 第一个音符从 1.0 s 开始\n"
             "曲线保持起始/终止值并在停顿处桥接，不再插入 0 锚点；工程不预设虚拟歌姬。"
         )
         hint.setObjectName("CardHint")
@@ -853,8 +866,10 @@ class MainWindow(QMainWindow):
 
     def _refresh_actions(self) -> None:
         has_svp = bool(self._svp_path and self._svp_path.exists())
+        has_sv1 = bool(self._sv1_path and self._sv1_path.exists())
         self.btn_generate.setEnabled(not self._busy)
         self.btn_open_sv.setEnabled(not self._busy and has_svp)
+        self.btn_open_sv1.setEnabled(not self._busy and has_sv1)
         self.btn_reveal.setEnabled(not self._busy and has_svp)
         self.btn_open_project.setEnabled(not self._busy)
         self.btn_open_dir.setEnabled(not self._busy)
@@ -914,6 +929,7 @@ class MainWindow(QMainWindow):
         self._rendered_for_task = False
         self._current = None
         self._svp_path = None
+        self._sv1_path = None
         self._wav_path = None
         self._clear_result_views()
         self._set_inputs_enabled(False)
@@ -953,16 +969,26 @@ class MainWindow(QMainWindow):
         self._generated_for_task = True
         self._current = summary
         self._svp_path = Path(summary["svp_path"])
+        raw_sv1 = summary.get("sv1_path") or ""
+        self._sv1_path = Path(raw_sv1) if raw_sv1 and Path(raw_sv1).is_file() else None
         self._wav_path = None
         self._set_stat(self.stat_duration, f"{summary['duration']:.2f} s")
         self._set_stat(self.stat_notes, f"{summary['n_notes']} 个")
         self._set_stat(self.stat_rate, f"{summary['rate']:.2f}×")
-        self._set_stat(self.stat_file, "SVP", str(self._svp_path))
+        files = str(self._svp_path)
+        if self._sv1_path is not None:
+            files += "\n" + str(self._sv1_path)
+        self._set_stat(self.stat_file, "SV2+SV1" if self._sv1_path else "SVP", files)
         self.contour.set_plan(summary)
         self.waveform.clear()
         self._fill_table(summary.get("units", []))
         self.tabs.setCurrentIndex(0)
-        self.result_hint.setText(f"{summary['name']}.svp 已生成 · 等待渲染" if self._task_render else f"{summary['name']}.svp 已生成")
+        hint = f"{summary['name']}.svp 已生成"
+        if self._sv1_path is not None:
+            hint += f"（含 {self._sv1_path.name}）"
+        if self._task_render:
+            hint += " · 等待渲染"
+        self.result_hint.setText(hint)
         self._refresh_actions()
 
     def _on_rendered(self, wav_path: str) -> None:
@@ -983,13 +1009,13 @@ class MainWindow(QMainWindow):
             # Expected state: the client intentionally leaves the voicebank unassigned.  The
             # .svp was generated; skip WAV rendering and guide the user to pick a bank in SynthV.
             self._task_error = None
-            self._append_log("已生成 .svp；本客户端不预设虚拟歌姬，无法自动渲染 WAV。请点“在 SynthV 中打开”选择你的歌声后导出。")
+            self._append_log("已生成 .svp；本客户端不预设虚拟歌姬，无法自动渲染 WAV。请点“在 SynthV 2 中打开”选择你的歌声后导出。")
             self._set_status("已生成", "ok")
             self._refresh_actions()
             QTimer.singleShot(0, lambda: QMessageBox.information(
                 self, "请选择虚拟歌姬",
                 "已生成 .svp，但本客户端不预设、不选择虚拟歌姬，SynthV 无法直接自动渲染 WAV。\n\n"
-                "请点“在 SynthV 中打开”，在 SynthV 里选择你已安装的歌声，播放/导出 WAV。"
+                "请点“在 SynthV 2 中打开”，在 SynthV 里选择你已安装的歌声，播放/导出 WAV。"
             ))
             return
         self._task_error = msg
@@ -1022,7 +1048,7 @@ class MainWindow(QMainWindow):
                 self._append_log("任务完成：WAV 已就绪。")
             elif self._generated_for_task and self._svp_path and self._svp_path.exists():
                 self._set_status("已生成", "ok")
-                self.status_line.setText("完成：.svp 已生成，可点击“在 SynthV 中打开”")
+                self.status_line.setText("完成：.svp 已生成，可点击“在 SynthV 2 中打开”或“在 SynthV 1 中打开”")
                 self._append_log("任务完成：.svp 已生成。")
             else:
                 self._set_status("就绪", "idle")
@@ -1063,6 +1089,16 @@ class MainWindow(QMainWindow):
         except Exception as e:
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._svp_path)))
             self._append_log(f"打开工程：{e}")
+
+    def _open_in_synthv1(self) -> None:
+        if not self._sv1_path or not self._sv1_path.exists():
+            return
+        try:
+            message = open_in_synthv1(self._sv1_path)
+            self._append_log(message)
+        except Exception as e:
+            self._append_log(f"打开 SynthV 1 失败：{e}")
+            QMessageBox.warning(self, "无法打开 SynthV 1", str(e))
 
     def _reveal_svp(self) -> None:
         if not self._svp_path or not self._svp_path.exists():
@@ -1127,6 +1163,7 @@ class MainWindow(QMainWindow):
         # Previous results belong to another task; clear them so buttons cannot open a stale SVP/WAV.
         self._current = None
         self._svp_path = None
+        self._sv1_path = None
         self._wav_path = None
         self._clear_result_views()
         self._refresh_actions()

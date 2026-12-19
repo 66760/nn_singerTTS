@@ -1,6 +1,7 @@
 """Background generation + SynthV rendering tasks for the GUI."""
 from __future__ import annotations
 
+import copy
 import json
 import math
 import time
@@ -33,7 +34,8 @@ def _log_file(line: str) -> None:
         pass
 
 
-def _make_summary(text: str, plan: dict, utt, svp_path: Path, plan_path: Path, elapsed: float) -> dict:
+def _make_summary(text: str, plan: dict, utt, svp_path: Path, plan_path: Path, elapsed: float,
+                  sv1_path: Path | None = None) -> dict:
     fc = plan.get("frame_curves", {})
     times = fc.get("frame_times")
     f0s = fc.get("f0_abs_midi")
@@ -83,6 +85,8 @@ def _make_summary(text: str, plan: dict, utt, svp_path: Path, plan_path: Path, e
         "rate": float(plan.get("rate", 1.0)),
         "svp_path": str(svp_path),
         "plan_path": str(plan_path),
+        "sv1_path": str(sv1_path) if sv1_path and sv1_path.exists() else "",
+        "sv1_bytes": sv1_path.stat().st_size if sv1_path and sv1_path.exists() else 0,
         "out_dir": str(svp_path.parent),
         "duration": round(float(plan.get("duration", 0.0)), 3),
         "svp_bytes": svp_path.stat().st_size,
@@ -155,14 +159,26 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
         log(f"诗岸 Rap 音高补偿：整条 pitchDelta +{rap_pitch_bias_cents:.0f} 音分（含保持/桥接点）")
     progress(58, "正在写入 .svp 工程与计划文件…")
     svp_path = out_dir / f"{name}.svp"
+    # Keep an unmodified copy for the SV1-compatible vocal export: SV1 has no rap notes,
+    # so the SV1 file uses singing notes and must not get the Rap-only +55c bias.
+    sv1_plan = copy.deepcopy(plan)
     synth_to_svp(plan, svp_path, name=name, musical_type=musical_type,
                  curve_options=curve_options, pitch_transform=pitch_transform,
-                 rap_pitch_bias_cents=rap_pitch_bias_cents)
+                 rap_pitch_bias_cents=rap_pitch_bias_cents, format_version="sv2")
+    sv1_path = out_dir / f"{name}_sv1.svp"
+    try:
+        synth_to_svp(sv1_plan, sv1_path, name=name, musical_type="singing",
+                     curve_options=curve_options, pitch_transform=pitch_transform,
+                     rap_pitch_bias_cents=0.0, format_version="sv1")
+        log(f"已写入 SV1 兼容工程：{sv1_path.name}（格式 v134 / singing，不含 Rap +55c 补偿）")
+    except Exception as e:  # noqa: BLE001 - SV2 output remains usable even if SV1 export fails
+        sv1_path = None
+        log(f"SV1 兼容工程写入失败（不影响 SV2 工程）：{e}")
     plan_json = {k: v for k, v in plan.items() if k not in ("frame_curves", "curves")}
     plan_json["curve_points"] = {k: len(v) for k, v in plan["curves"].items()}
     plan_path = out_dir / f"{name}.plan.json"
     plan_path.write_text(json.dumps(plan_json, ensure_ascii=False, indent=2), encoding="utf-8")
-    summary = _make_summary(text, plan, utt, svp_path, plan_path, time.time() - t0)
+    summary = _make_summary(text, plan, utt, svp_path, plan_path, time.time() - t0, sv1_path=sv1_path)
     log(f"已写入：{svp_path.name}（{svp_path.stat().st_size / 1024:.1f} KB），预计时长 {summary['duration']:.2f} s")
     _log_file(f"GENERATED svp={svp_path} rate={rate} units={summary['n_notes']} duration={summary['duration']}")
     return summary, plan, utt

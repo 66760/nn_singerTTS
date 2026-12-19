@@ -51,9 +51,19 @@ def _run_self_test(out_dir: str | None = None) -> int:
             text, 1.0, {"musical_type": "rap", "rap_pitch_bias_cents": 55.0},
             out, f"packaged_self_test_{name}", checkpoint=paths.MODEL_PATH,
         )
+        sv1_path = summary.get("sv1_path") or ""
+        if not sv1_path:
+            raise RuntimeError(f"SV1 兼容工程未生成：{name}")
+        sv1_doc = json.loads(Path(sv1_path).read_text(encoding="utf-8"))
+        sv1_notes = sv1_doc["tracks"][0]["mainGroup"]["notes"]
         results.append({
             "name": name,
             "svp": summary["svp_path"],
+            "sv1": sv1_path,
+            "sv1_version": sv1_doc.get("version"),
+            "sv1_notes": len(sv1_notes),
+            "sv1_all_c4": all(n["pitch"] == 60 for n in sv1_notes),
+            "sv1_all_singing": all(n["musicalType"] == "singing" for n in sv1_notes),
             "notes": len(plan["notes"]),
             "first_onset": float(plan["notes"][0]["onset"]),
             "all_c4": all(n["pitch"] == 60 for n in plan["notes"]),

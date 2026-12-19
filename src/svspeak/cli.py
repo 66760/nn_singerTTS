@@ -41,7 +41,8 @@ def cmd_say(args):
     if args.write_loudness:
         kwargs["include_loudness"] = True
     plan = speak(args.text, out_svp, checkpoint=args.checkpoint, rate=args.rate, device=args.device,
-                 musical_type=args.musical_type, rap_pitch_bias_cents=args.rap_pitch_bias_cents, **kwargs)
+                 musical_type=args.musical_type, rap_pitch_bias_cents=args.rap_pitch_bias_cents,
+                 format_version="sv1" if args.sv1 else "sv2", **kwargs)
     print(f"svp: {out_svp}")
     print(f"plan: {out_svp.with_suffix('.plan.json')}")
     print(f"lang: {plan['lang']}  units: {len(plan['notes'])}  duration: {plan['duration']:.2f}s  rate: {args.rate}")
@@ -92,6 +93,8 @@ def main(argv=None):
     p.add_argument("--rap-pitch-bias-cents", type=float, default=0.0,
                    help="optional Shian AI 2 Rap-mode pitch calibration: add this many cents to in-note "
                         "pitchDelta points (measured best value ~55; 0 = off; only applies in rap mode)")
+    p.add_argument("--sv1", action="store_true",
+                   help="write a Synthesizer V Studio 1 compatible project (format 134, singing notes)")
     p.add_argument("--render", action="store_true", help="also drive local SynthV to export a WAV (Windows GUI automation)")
     p.add_argument("--render-dir", default=None)
     p.add_argument("--render-timeout", type=float, default=90.0)

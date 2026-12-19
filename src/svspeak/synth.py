@@ -12,7 +12,7 @@ from .config import DEFAULT_CHECKPOINT, FRAME_PERIOD, PAUSE_SECONDS, WORK_DIR
 from .curves import apply_curve_options
 from .models.prosody import DurationModel, FrameDecoder, LANG_TO_ID
 from .pitch import apply_pitch_transform, apply_rap_pitch_bias, normalize_pitch_transform
-from .svp.builder import build_svp, save_svp
+from .svp.builder import build_svp, build_svp_v1, save_svp
 from .text import plan_text
 from .text.phonemes import VOICED_PHONES, is_vowel, phone_to_id, vocab_size
 from .text.types import Unit, Utterance
@@ -308,7 +308,8 @@ def language_override_for(lang: str) -> str:
 def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice: dict | None = None,
                  language_override: str | None = None, project_name: str | None = None,
                  musical_type: str = "rap", curve_options: dict | None = None,
-                 pitch_transform: dict | None = None, rap_pitch_bias_cents: float = 0.0) -> dict:
+                 pitch_transform: dict | None = None, rap_pitch_bias_cents: float = 0.0,
+                 format_version: str = "sv2") -> dict:
     """Write plan["notes"] + plan["curves"] to .svp.
 
     curve_options (optional): per-curve {"enabled": bool, "scale": float}; disabling a curve
@@ -327,22 +328,37 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
     voice=None (default) leaves the note group unbound so SynthV asks the user to choose an
     installed voicebank ("选择歌声…"); pass a dict (e.g. DEFAULT_VOICE) for explicit test
     rendering with Shian AI 2.
+
+    format_version="sv2" (default) writes the SynthV Studio 2 project format (204).
+    format_version="sv1" writes a Synthesizer V Studio 1 project (134) with the same
+    notes/curves, using singing notes (SV1 has no rap note type) and no Rap-only +55c bias.
     """
     out_svp = Path(out_svp)
+    fmt = str(format_version).lower()
+    if fmt in ("sv1", "v1", "1"):
+        fmt = "sv1"
+    elif fmt in ("sv2", "v2", "2"):
+        fmt = "sv2"
+    else:
+        raise ValueError(f"unsupported format_version: {format_version!r}")
     pname = name or out_svp.stem
     utt_lang = plan.get("lang", "zh")
     override = language_override if language_override is not None else language_override_for(utt_lang)
-    plan["musical_type"] = musical_type
+    plan["musical_type"] = "singing" if fmt == "sv1" else musical_type
     if pitch_transform is not None:
         apply_pitch_transform(plan, **normalize_pitch_transform(pitch_transform))
     if curve_options is not None:
         plan["curves"] = apply_curve_options(plan.get("curves", {}), curve_options)
-    if musical_type == "rap" and rap_pitch_bias_cents:
+    if musical_type == "rap" and rap_pitch_bias_cents and fmt != "sv1":
         apply_rap_pitch_bias(plan, rap_pitch_bias_cents)
-    project = build_svp(
-        plan["notes"], plan["curves"], name=project_name or pname, language_override=override,
-        voice=voice, musical_type=musical_type,
-    )
+    if fmt == "sv1":
+        project = build_svp_v1(plan["notes"], plan["curves"], name=project_name or pname,
+                               language_override=override, voice=voice)
+    else:
+        project = build_svp(
+            plan["notes"], plan["curves"], name=project_name or pname, language_override=override,
+            voice=voice, musical_type=musical_type,
+        )
     save_svp(project, out_svp)
     return project
 
@@ -350,7 +366,8 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
 def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, rate: float = 1.0,
           device: str | None = "auto", musical_type: str = "rap",
           curve_options: dict | None = None, pitch_transform: dict | None = None,
-          voice: dict | None = None, rap_pitch_bias_cents: float = 0.0, **kwargs) -> dict:
+          voice: dict | None = None, rap_pitch_bias_cents: float = 0.0, format_version: str = "sv2",
+          **kwargs) -> dict:
     """Convenience one-shot API: text + speech rate -> .svp file and plan dict.
 
     curve_options is forwarded to synth_to_svp (per-curve enable/scale controls);
@@ -370,7 +387,8 @@ def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, 
     plan["rate"] = float(rate)
     out_svp = Path(out_svp)
     synth_to_svp(plan, out_svp, name=out_svp.stem, musical_type=musical_type, curve_options=curve_options,
-                 pitch_transform=pitch_transform, voice=voice, rap_pitch_bias_cents=rap_pitch_bias_cents)
+                 pitch_transform=pitch_transform, voice=voice, rap_pitch_bias_cents=rap_pitch_bias_cents,
+                 format_version=format_version)
     # save a plan (without numpy frame arrays) for inspection
     plan_json = {k: v for k, v in plan.items() if k not in ("frame_curves", "curves")}
     plan_json["curve_points"] = {k: len(v) for k, v in plan["curves"].items()}

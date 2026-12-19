@@ -301,6 +301,151 @@ def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | 
     }
 
 
+# ---------------------------------------------------------------------------
+# Synthesizer V Studio 1 (project format 134, validated with SynthV 1.9.0b2).
+#
+# SV1 stores the note group inline in tracks[i].mainGroup and leaves the top-level
+# `library` empty.  Its note schema also differs from SV2:
+#   * note lyrics field is plural ("lyrics"), no uuid, and no "takes" object
+#   * separate pitchTakes / timbreTakes objects and systemAttributes
+#   * mainRef.database carries the voicebank and language (there is no group database)
+#   * the parameter set has no mouthOpening
+# The musical type is always "singing": SV1 does not have SV2's rap notes.
+# ---------------------------------------------------------------------------
+SV1_VERSION = 134
+SV1_PARAM_NAMES = [k for k in PARAM_NAMES if k != "mouthOpening"]
+
+
+def _takes_v1() -> dict:
+    return {"activeTakeId": 0, "takes": [{"id": 0, "expr": 1.0, "liked": False}]}
+
+
+def _make_note_v1(lyric: str, phonemes: str, onset_b: int, duration_b: int, pitch: int,
+                  detune: int = 0) -> dict:
+    return {
+        "musicalType": "singing",
+        "onset": int(onset_b),
+        "duration": int(duration_b),
+        "lyrics": lyric,
+        "phonemes": phonemes,
+        "accent": "",
+        "pitch": int(pitch),
+        "detune": int(detune),
+        "instantMode": False,
+        "attributes": {},
+        "systemAttributes": {
+            "tF0Offset": -0.0,
+            "tF0Left": 0.1,
+            "tF0Right": 0.1,
+            "dF0Left": 0.0,
+            "dF0Right": 0.0,
+            "dF0Vbr": 0.0,
+        },
+        "pitchTakes": _takes_v1(),
+        "timbreTakes": _takes_v1(),
+    }
+
+
+def _database_v1(voice: dict | None, language_override: str) -> dict:
+    voice = dict(NEUTRAL_VOICE if voice is None else voice)
+    # An unassigned voicebank keeps the project's language so SV1 can pick a suitable
+    # installed voice; an explicit test voice keeps its own language/backend fields.
+    language = (voice.get("language") or language_override) if voice.get("name") else language_override
+    return {
+        "name": str(voice.get("name", "")),
+        "language": str(language or ""),
+        "phoneset": str(voice.get("phoneset", "")),
+        "languageOverride": str(voice.get("languageOverride", "")),
+        "phonesetOverride": str(voice.get("phonesetOverride", "")),
+        "backendType": str(voice.get("backendType", "")),
+        "version": str(voice.get("version", "-2")),
+    }
+
+
+def build_svp_v1(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | None = None, *,
+                 name: str = "speech", language_override: str = "mandarin", voice: dict | None = None,
+                 bpm: float = DEFAULT_BPM, bit_depth: int = 16, sample_rate: int = 44100) -> dict:
+    """Build a single-track Synthesizer V Studio 1 project (format version 134).
+
+    Notes use the same input schema as :func:`build_svp`.  SV1 has no rap note type,
+    so every note is exported as ``musicalType="singing"`` with its original lyric;
+    empty phonemes let SV1's own G2P fill them in.  All notes/curves use absolute
+    blick positions, so the C4 note base and complete pitchDelta contour are kept.
+    """
+    curves = curves or {}
+    bps = blicks_per_second(bpm)
+    group_uuid = _new_uuid()
+
+    note_objs = []
+    prev_end_b = 0
+    prev_end_s = None
+    for n in sorted(notes, key=lambda x: x["onset"]):
+        onset_b = blick_from_seconds(n["onset"], bpm)
+        dur_b = max(1, blick_from_seconds(n["duration"], bpm))
+        if prev_end_s is not None and abs(float(n["onset"]) - prev_end_s) < 0.05:
+            onset_b = prev_end_b
+        lyric = str(n.get("lyric", "a")) or "a"
+        # Leave phonemes empty: SV1 then derives them from lyrics using the selected voice.
+        note_objs.append(_make_note_v1(lyric, "", onset_b, dur_b, int(n["pitch"]), int(n.get("detune", 0))))
+        prev_end_b = onset_b + dur_b
+        prev_end_s = prev_end_b / bps
+
+    params = {k: {"mode": "cubic", "points": []} for k in SV1_PARAM_NAMES}
+    for param, pts in curves.items():
+        if param not in params:
+            continue
+        params[param]["points"] = _clean_curve(pts, param, bpm)
+
+    main_group = {
+        "name": "main",
+        "uuid": group_uuid,
+        "parameters": params,
+        "vocalModes": {},
+        "notes": note_objs,
+    }
+    main_ref = {
+        "groupID": group_uuid,
+        "blickOffset": 0,
+        "pitchOffset": 0,
+        "isInstrumental": False,
+        "systemPitchDelta": {"mode": "cubic", "points": []},
+        "database": _database_v1(voice, language_override),
+        "dictionary": "",
+        "voice": {"vocalModeInherited": True, "vocalModePreset": "", "vocalModeParams": {}},
+        "pitchTakes": _takes_v1(),
+        "timbreTakes": _takes_v1(),
+    }
+    track = {
+        "name": "main",
+        "dispColor": "ff7db235",
+        "dispOrder": -1,
+        "renderEnabled": False,
+        "mixer": {"gainDecibel": 0.0, "pan": 0.0, "mute": False, "solo": False, "display": True},
+        "mainGroup": main_group,
+        "mainRef": main_ref,
+        "groups": [],
+    }
+    return {
+        "version": SV1_VERSION,
+        "time": {
+            "meter": [{"index": 0, "numerator": 4, "denominator": 4}],
+            "tempo": [{"position": 0, "bpm": float(bpm)}],
+        },
+        "library": [],
+        "tracks": [track],
+        "renderConfig": {
+            "destination": "",
+            "filename": name,
+            "numChannels": 1,
+            "aspirationFormat": "noAspiration",
+            "bitDepth": int(bit_depth),
+            "sampleRate": int(sample_rate),
+            "exportMixDown": True,
+            "exportPitch": False,
+        },
+    }
+
+
 def save_svp(project: dict, path: str | Path) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

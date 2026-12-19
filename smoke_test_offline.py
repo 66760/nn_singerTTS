@@ -100,6 +100,9 @@ def main():
     assert not hasattr(win, "btn_render") and not hasattr(win, "btn_play") and not hasattr(win, "btn_stop")
     assert not hasattr(win, "player")
     assert win.btn_open_sv.parent() is not None and win.btn_open_sv.isEnabled() is False
+    assert win.btn_open_sv.text() == "在 SynthV 2 中打开"
+    assert win.btn_open_sv1.parent() is not None and win.btn_open_sv1.isEnabled() is False
+    assert win.btn_open_sv1.text() == "在 SynthV 1 中打开"
     top_texts = [lbl.text() for lbl in win.findChildren(QLabel)]
     assert "本地离线推理" not in top_texts and f"v{__version__}" not in top_texts
     assert "诗岸" not in " ".join(top_texts) and "AI 2" not in " ".join(top_texts)
@@ -119,13 +122,26 @@ def main():
     # Generated SVP must not name/hardcode a voicebank and its note groups must be complete.
     raw = svp.read_text(encoding="utf-8")
     assert "MEDIUM5" not in raw and "Shian" not in raw
+    # SV1-compatible project is written next to the SV2 file and uses the SV1 v134 layout.
+    assert win._sv1_path is not None and win._sv1_path.exists()
+    assert win.btn_open_sv1.isEnabled()
+    sv1_doc = json.loads((ROOT / "outputs" / "demo_zh_sv1.svp").read_text(encoding="utf-8"))
+    assert sv1_doc["version"] == 134 and sv1_doc["library"] == []
+    sv1_group = sv1_doc["tracks"][0]["mainGroup"]
+    sv1_notes = sv1_group["notes"]
+    assert sv1_notes and all(n["musicalType"] == "singing" for n in sv1_notes)
+    assert all(n["pitch"] == 60 and n["lyrics"] for n in sv1_notes)
+    assert abs(sv1_notes[0]["onset"] / 1411200000.0 - 1.0) < 1e-6
+    assert sv1_group["parameters"]["pitchDelta"]["points"]
+    assert "mouthOpening" not in sv1_group["parameters"]
+    assert sv1_doc["tracks"][0]["mainRef"]["database"]["name"] == ""
     # v1.5.2: all exported notes use MIDI C4 (60), pitchDelta is relative to C4.
     plan_doc = json.loads((ROOT / "outputs" / "demo_zh.plan.json").read_text(encoding="utf-8"))
     assert all(u["pitch"] == 60 and "median_f0_midi" in u for u in plan_doc["units"])
     # v1.5.3: first note starts at 1.0 s and the preview follows the exported held curve.
     assert abs(plan_doc["units"][0]["onset"] - 1.0) < 1e-3
     assert win.contour._pitch_curve and win.contour._pitch_curve[0][0] == 0.0
-    print("TTS project saved:", project_path.name, "| SVP neutral voicebank: OK", flush=True)
+    print("TTS project saved:", project_path.name, "| SVP neutral voicebank: OK | SV1 v134: OK", flush=True)
     zh_wav = ROOT / "outputs" / "demo_zh_MixDown.wav"
     if args.zh_wav:
         assert Path(args.zh_wav).exists(), args.zh_wav
@@ -170,13 +186,16 @@ def main():
         assert not win.curve_controls["loudness"]["check"].isChecked()
         assert win.curve_controls["pitchDelta"]["check"].isChecked()
         # loading a project clears stale results/buttons from the previous task
-        assert win._svp_path is None and win._wav_path is None
-        assert not win.btn_open_sv.isEnabled()
+        assert win._svp_path is None and win._sv1_path is None and win._wav_path is None
+        assert not win.btn_open_sv.isEnabled() and not win.btn_open_sv1.isEnabled()
         print("TTS project UI reload: OK", flush=True)
 
     # --- English generation, attach a pre-rendered WAV ---
     svp_en = run_task(app, win, EN, "demo_en", render=False)
     assert Path(svp_en).exists()
+    assert win._sv1_path is not None and win._sv1_path.exists()
+    en_sv1 = json.loads(win._sv1_path.read_text(encoding="utf-8"))
+    assert en_sv1["version"] == 134 and all(n["pitch"] == 60 for n in en_sv1["tracks"][0]["mainGroup"]["notes"])
     en_project = ROOT / "outputs" / f"demo_en{TTS_PROJECT_SUFFIX}"
     assert en_project.exists(), en_project
     assert load_tts_project(en_project)["text"] == EN

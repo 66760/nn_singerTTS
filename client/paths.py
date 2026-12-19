@@ -24,7 +24,7 @@ ASSETS = BUNDLE / "client" / "assets"
 SYNTHV_EXE = Path(r"C:\Program Files\Synthesizer V Studio 2 Pro\synthv-studio.exe")
 APP_NAME = "nn_singerTTS"
 APP_TITLE = "nn_singerTTS · 虚拟歌姬说话语调教"
-VERSION = "1.5.3"
+VERSION = "1.6.0"
 
 for _p in (str(SRC), str(TOOLS)):
     if _p not in sys.path:
