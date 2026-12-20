@@ -135,7 +135,7 @@ def _make_note(lyric: str, phonemes: str, onset_b: int, duration_b: int, pitch: 
 def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | None = None, *, name: str = "speech",
               language_override: str = "mandarin", voice: dict | None = None, bpm: float = DEFAULT_BPM,
               project_uuid: str | None = None, bit_depth: int = 16, sample_rate: int = 48000,
-              musical_type: str = "rap") -> dict:
+              musical_type: str = "rap", repair_note_gaps: bool = True) -> dict:
     """Build a complete single-track .svp v204 project.
 
     notes: list of {lyric, phonemes, onset (s), duration (s), pitch (MIDI int),
@@ -173,8 +173,9 @@ def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | 
         dur_b = max(1, blick_from_seconds(n["duration"], bpm))
         # Rounding seconds to integer blicks can turn a contiguous pair into a 1-blick overlap
         # or gap. SynthV's importer treats such fragments as broken timing, so snap sub-50 ms
-        # gaps/overlaps to exact contiguity.
-        if prev_end_s is not None and abs(float(n["onset"]) - prev_end_s) < 0.05:
+        # gaps/overlaps to exact contiguity. Can be disabled with repair_note_gaps=False.
+        if (repair_note_gaps and prev_end_s is not None
+                and abs(float(n["onset"]) - prev_end_s) < 0.05):
             onset_b = prev_end_b
         note_lang = n.get("lang") or default_lang
         phones = str(n.get("phonemes", ""))
@@ -364,7 +365,8 @@ def _database_v1(voice: dict | None, language_override: str) -> dict:
 
 def build_svp_v1(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | None = None, *,
                  name: str = "speech", language_override: str = "mandarin", voice: dict | None = None,
-                 bpm: float = DEFAULT_BPM, bit_depth: int = 16, sample_rate: int = 44100) -> dict:
+                 bpm: float = DEFAULT_BPM, bit_depth: int = 16, sample_rate: int = 44100,
+                 repair_note_gaps: bool = True) -> dict:
     """Build a single-track Synthesizer V Studio 1 project (format version 134).
 
     Notes use the same input schema as :func:`build_svp`.  SV1 has no rap note type,
@@ -382,7 +384,8 @@ def build_svp_v1(notes: list[dict], curves: dict[str, list[tuple[float, float]]]
     for n in sorted(notes, key=lambda x: x["onset"]):
         onset_b = blick_from_seconds(n["onset"], bpm)
         dur_b = max(1, blick_from_seconds(n["duration"], bpm))
-        if prev_end_s is not None and abs(float(n["onset"]) - prev_end_s) < 0.05:
+        if (repair_note_gaps and prev_end_s is not None
+                and abs(float(n["onset"]) - prev_end_s) < 0.05):
             onset_b = prev_end_b
         lyric = str(n.get("lyric", "a")) or "a"
         # Leave phonemes empty: SV1 then derives them from lyrics using the selected voice.

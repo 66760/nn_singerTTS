@@ -6,8 +6,8 @@
 
 ## 下载
 
-- **Windows 便携版（推荐）**：[Releases](https://github.com/66760/nn_singerTTS/releases) 下载 `nn_singerTTS-v1.6.0-windows-x64-portable.zip`，解压后运行 `nn_singerTTS/nn_singerTTS.exe`，无需安装 Python。
-- **源码**：本仓库或 Release 的 `nn_singerTTS-v1.6.0-source.zip`。需要 Python 3.10：`pip install -r requirements.txt`，然后 `python app.py`。
+- **Windows 便携版（推荐）**：[Releases](https://github.com/66760/nn_singerTTS/releases) 下载 `nn_singerTTS-v1.6.1-windows-x64-portable.zip`，解压后运行 `nn_singerTTS/nn_singerTTS.exe`，无需安装 Python。
+- **源码**：本仓库或 Release 的 `nn_singerTTS-v1.6.1-source.zip`。需要 Python 3.10：`pip install -r requirements.txt`，然后 `python app.py`。
 - 仓库：<https://github.com/66760/nn_singerTTS>
 
 发布包只包含客户端和推理模型，不含训练数据集、训练器、SynthV 软件或任何声库。
@@ -27,6 +27,7 @@
 - 所有导出音符 MIDI 固定 `C4 = 60`，音高曲线仍按模型预测的 F0 生成；第一个音符默认从 1.0 s 开始。
 - 曲线首尾保持真实计算值、停顿平滑桥接，不再插入 0 锚点。
 - 可选“诗岸 Rap 音高补偿（+55 音分）”；使用其他声库或 singing 模式建议关闭。
+- “自动修补音符间小空隙（< 0.05 s）”默认开启，可在界面上关闭以保留模型原始音符时间；对 SV2 和 SV1 工程同时生效。
 - SV1 兼容版使用 SynthV 1 的格式 134 和 singing 音符；SV1 不支持 Rap 音符，因此不加诗岸 +55 音分补偿。SV2 工程保持 rap/singing 设置与补偿。
 - 客户端不自动渲染或播放音频，声音由 SynthV 和所选声库生成。
 - 详细技术文档见 [docs/](docs/)。

@@ -103,6 +103,8 @@ def main():
     assert win.btn_open_sv.text() == "在 SynthV 2 中打开"
     assert win.btn_open_sv1.parent() is not None and win.btn_open_sv1.isEnabled() is False
     assert win.btn_open_sv1.text() == "在 SynthV 1 中打开"
+    assert win.chk_repair_gaps.isChecked() is True
+    assert "自动修补" in win.chk_repair_gaps.text()
     top_texts = [lbl.text() for lbl in win.findChildren(QLabel)]
     assert "本地离线推理" not in top_texts and f"v{__version__}" not in top_texts
     assert "诗岸" not in " ".join(top_texts) and "AI 2" not in " ".join(top_texts)
@@ -119,6 +121,7 @@ def main():
     assert saved_doc["options"]["pitch_center"] == 60.0
     assert saved_doc["options"]["pitch_scale"] == 1.0
     assert saved_doc["options"]["pitch_shift"] == 0.0
+    assert saved_doc["options"]["repair_note_gaps"] is True
     # Generated SVP must not name/hardcode a voicebank and its note groups must be complete.
     raw = svp.read_text(encoding="utf-8")
     assert "MEDIUM5" not in raw and "Shian" not in raw
@@ -168,6 +171,7 @@ def main():
         win.name_edit.setText("temp_name")
         win._set_rate(1.3)
         win.chk_rap.setChecked(False)
+        win.chk_repair_gaps.setChecked(False)
         win.pitch_center_spin.setValue(67.0)
         win.pitch_scale_spin.setValue(1.35)
         win.p_pitch_shift.setValue(3.5)
@@ -179,6 +183,7 @@ def main():
         assert win.name_edit.text() == "demo_zh"
         assert abs(win.rate_spin.value() - 1.0) < 1e-6
         assert win.chk_rap.isChecked()
+        assert win.chk_repair_gaps.isChecked()
         assert abs(win.pitch_center_spin.value() - 60.0) < 1e-6
         assert abs(win.pitch_scale_spin.value() - 1.0) < 1e-6
         assert abs(win.p_pitch_shift.value() - 0.0) < 1e-6

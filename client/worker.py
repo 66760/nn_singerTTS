@@ -117,6 +117,7 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
         musical_type = "rap"
     curve_options = advanced.pop("curve_options", None)
     pitch_transform = advanced.pop("pitch_transform", None)
+    repair_note_gaps = bool(advanced.pop("repair_note_gaps", True))
     try:
         rap_pitch_bias_cents = float(advanced.pop("rap_pitch_bias_cents", 0.0) or 0.0)
     except (TypeError, ValueError):
@@ -157,6 +158,8 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
             f"平移 {pt['shift']:+.1f} 半音")
     if rap_pitch_bias_cents:
         log(f"诗岸 Rap 音高补偿：整条 pitchDelta +{rap_pitch_bias_cents:.0f} 音分（含保持/桥接点）")
+    if not repair_note_gaps:
+        log("音符间小空隙自动修补：关闭（保留原始音符时间）")
     progress(58, "正在写入 .svp 工程与计划文件…")
     svp_path = out_dir / f"{name}.svp"
     # Keep an unmodified copy for the SV1-compatible vocal export: SV1 has no rap notes,
@@ -164,12 +167,14 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
     sv1_plan = copy.deepcopy(plan)
     synth_to_svp(plan, svp_path, name=name, musical_type=musical_type,
                  curve_options=curve_options, pitch_transform=pitch_transform,
-                 rap_pitch_bias_cents=rap_pitch_bias_cents, format_version="sv2")
+                 rap_pitch_bias_cents=rap_pitch_bias_cents, format_version="sv2",
+                 repair_note_gaps=repair_note_gaps)
     sv1_path = out_dir / f"{name}_sv1.svp"
     try:
         synth_to_svp(sv1_plan, sv1_path, name=name, musical_type="singing",
                      curve_options=curve_options, pitch_transform=pitch_transform,
-                     rap_pitch_bias_cents=0.0, format_version="sv1")
+                     rap_pitch_bias_cents=0.0, format_version="sv1",
+                     repair_note_gaps=repair_note_gaps)
         log(f"已写入 SV1 兼容工程：{sv1_path.name}（格式 v134 / singing，不含 Rap +55c 补偿）")
     except Exception as e:  # noqa: BLE001 - SV2 output remains usable even if SV1 export fails
         sv1_path = None
@@ -179,6 +184,7 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
     plan_path = out_dir / f"{name}.plan.json"
     plan_path.write_text(json.dumps(plan_json, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = _make_summary(text, plan, utt, svp_path, plan_path, time.time() - t0, sv1_path=sv1_path)
+    summary["repair_note_gaps"] = repair_note_gaps
     log(f"已写入：{svp_path.name}（{svp_path.stat().st_size / 1024:.1f} KB），预计时长 {summary['duration']:.2f} s")
     _log_file(f"GENERATED svp={svp_path} rate={rate} units={summary['n_notes']} duration={summary['duration']}")
     return summary, plan, utt

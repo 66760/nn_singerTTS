@@ -309,7 +309,7 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
                  language_override: str | None = None, project_name: str | None = None,
                  musical_type: str = "rap", curve_options: dict | None = None,
                  pitch_transform: dict | None = None, rap_pitch_bias_cents: float = 0.0,
-                 format_version: str = "sv2") -> dict:
+                 format_version: str = "sv2", repair_note_gaps: bool = True) -> dict:
     """Write plan["notes"] + plan["curves"] to .svp.
 
     curve_options (optional): per-curve {"enabled": bool, "scale": float}; disabling a curve
@@ -332,6 +332,10 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
     format_version="sv2" (default) writes the SynthV Studio 2 project format (204).
     format_version="sv1" writes a Synthesizer V Studio 1 project (134) with the same
     notes/curves, using singing notes (SV1 has no rap note type) and no Rap-only +55c bias.
+
+    repair_note_gaps (default True) snaps adjacent notes separated by less than 0.05 s
+    (including tiny rounding gaps/overlaps) to exact contiguity for both SV1 and SV2
+    output; set False to preserve the raw model note timing.
     """
     out_svp = Path(out_svp)
     fmt = str(format_version).lower()
@@ -353,11 +357,12 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
         apply_rap_pitch_bias(plan, rap_pitch_bias_cents)
     if fmt == "sv1":
         project = build_svp_v1(plan["notes"], plan["curves"], name=project_name or pname,
-                               language_override=override, voice=voice)
+                               language_override=override, voice=voice,
+                               repair_note_gaps=repair_note_gaps)
     else:
         project = build_svp(
             plan["notes"], plan["curves"], name=project_name or pname, language_override=override,
-            voice=voice, musical_type=musical_type,
+            voice=voice, musical_type=musical_type, repair_note_gaps=repair_note_gaps,
         )
     save_svp(project, out_svp)
     return project
@@ -367,7 +372,7 @@ def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, 
           device: str | None = "auto", musical_type: str = "rap",
           curve_options: dict | None = None, pitch_transform: dict | None = None,
           voice: dict | None = None, rap_pitch_bias_cents: float = 0.0, format_version: str = "sv2",
-          **kwargs) -> dict:
+          repair_note_gaps: bool = True, **kwargs) -> dict:
     """Convenience one-shot API: text + speech rate -> .svp file and plan dict.
 
     curve_options is forwarded to synth_to_svp (per-curve enable/scale controls);
@@ -388,7 +393,7 @@ def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, 
     out_svp = Path(out_svp)
     synth_to_svp(plan, out_svp, name=out_svp.stem, musical_type=musical_type, curve_options=curve_options,
                  pitch_transform=pitch_transform, voice=voice, rap_pitch_bias_cents=rap_pitch_bias_cents,
-                 format_version=format_version)
+                 format_version=format_version, repair_note_gaps=repair_note_gaps)
     # save a plan (without numpy frame arrays) for inspection
     plan_json = {k: v for k, v in plan.items() if k not in ("frame_curves", "curves")}
     plan_json["curve_points"] = {k: len(v) for k, v in plan["curves"].items()}

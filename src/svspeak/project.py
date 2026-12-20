@@ -32,6 +32,7 @@ DEFAULT_ADVANCED = {
     "pitch_center": 60.0,
     "pitch_scale": 1.0,
     "rap_pitch_bias_cents": 0.0,
+    "repair_note_gaps": True,
 }
 # Client defaults: loudness is opt-in because SynthV already calculates its own dynamics.
 DEFAULT_CURVE_OPTIONS = {
@@ -65,6 +66,20 @@ def _clamp(value: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, value))
 
 
+def _as_bool(value: Any, default: bool = True) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        s = value.strip().lower()
+        if s in ("1", "true", "yes", "on"):
+            return True
+        if s in ("0", "false", "no", "off", ""):
+            return False
+    if isinstance(value, (int, float)):
+        return bool(value)
+    return default
+
+
 def _normalize_curve_options(options: Mapping[str, Any] | None) -> dict[str, dict]:
     base = default_curve_options()
     if not options:
@@ -91,7 +106,7 @@ def _now_iso() -> str:
 def make_tts_project(*, text: str, rate: float, name: str = "", musical_type: str = "rap",
                      breath_gain: float = 1.25, breath_center: float = 0.30, pitch_shift: float = 0.0,
                      pitch_center: float = 60.0, pitch_scale: float = 1.0,
-                     rap_pitch_bias_cents: float = 0.0,
+                     rap_pitch_bias_cents: float = 0.0, repair_note_gaps: bool = True,
                      curve_options: Mapping[str, Any] | None = None, app_version: str = "",
                      updated_at: str | None = None) -> dict:
     """Build a JSON-serializable project document from current UI/API settings."""
@@ -132,6 +147,7 @@ def make_tts_project(*, text: str, rate: float, name: str = "", musical_type: st
             "pitch_scale": pitch["scale"],
             "pitch_shift": pitch["shift"],
             "rap_pitch_bias_cents": _clamp(bias_f, -1200.0, 1200.0),
+            "repair_note_gaps": bool(repair_note_gaps),
             "curve_options": _normalize_curve_options(curve_options),
         },
     }
@@ -191,6 +207,8 @@ def normalize_tts_project(doc: Mapping[str, Any]) -> dict:
         "pitch_scale": pitch["scale"],
         "pitch_shift": pitch["shift"],
         "rap_pitch_bias_cents": _clamp(bias_f, -1200.0, 1200.0),
+        "repair_note_gaps": _as_bool(opts.get("repair_note_gaps", DEFAULT_ADVANCED["repair_note_gaps"]),
+                                     bool(DEFAULT_ADVANCED["repair_note_gaps"])),
         "curve_options": _normalize_curve_options(opts.get("curve_options")),
     }
     normalized.setdefault("updated_at", "")

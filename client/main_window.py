@@ -342,6 +342,18 @@ class MainWindow(QMainWindow):
         rap_row.addStretch(1)
         lay.addLayout(rap_row)
 
+        self.chk_repair_gaps = QCheckBox("自动修补音符间小空隙（< 0.05 s）")
+        self.chk_repair_gaps.setChecked(True)
+        self.chk_repair_gaps.setToolTip(
+            "开启（默认）：相邻音符之间小于 0.05 秒的空隙或因毫秒取整产生的重叠会自动贴合成连续音符，"
+            "避免 SynthV 里出现碎小空隙。\n"
+            "关闭：保留模型输出的原始音符起止时间，不做任何自动修补；SV2 与 SV1 工程同时生效。"
+        )
+        repair_row = QHBoxLayout()
+        repair_row.addWidget(self.chk_repair_gaps)
+        repair_row.addStretch(1)
+        lay.addLayout(repair_row)
+
         curve_head = QLabel("曲线导出（勾选启用；右侧 × 为数值缩放，1.00× = 模型原值）")
         curve_head.setObjectName("CardHint")
         curve_head.setToolTip("关闭曲线 = 不写任何控制点；缩放数值 = 只改变曲线值，不改变音符或时间位置")
@@ -733,6 +745,7 @@ class MainWindow(QMainWindow):
         self._apply_curve_ui(default_curve_options())
         self.chk_rap.setChecked(True)
         self.chk_rap_bias.setChecked(True)
+        self.chk_repair_gaps.setChecked(True)
 
     def _curve_values(self) -> dict:
         return {
@@ -766,6 +779,7 @@ class MainWindow(QMainWindow):
             "include_loudness": bool(curves["loudness"]["enabled"]),
             "musical_type": "rap" if self.chk_rap.isChecked() else "singing",
             "rap_pitch_bias_cents": 55.0 if self.chk_rap_bias.isChecked() else 0.0,
+            "repair_note_gaps": bool(self.chk_repair_gaps.isChecked()),
             "curve_options": curves,
         }
 
@@ -801,6 +815,7 @@ class MainWindow(QMainWindow):
             self.chk_rap.setChecked(_as_bool_setting(s.value("adv_rap", True), True))
             self.chk_rap_bias.setChecked(_as_bool_setting(s.value("adv_rap_bias", True), True))
             self.chk_rap_bias.setEnabled(self.chk_rap.isChecked())
+            self.chk_repair_gaps.setChecked(_as_bool_setting(s.value("adv_repair_gaps", True), True))
             defaults = default_curve_options()
             for key, ctrl in self.curve_controls.items():
                 default = defaults[key]
@@ -840,6 +855,7 @@ class MainWindow(QMainWindow):
         s.setValue("adv_include_loudness", bool(self.chk_loudness.isChecked()))
         s.setValue("adv_rap", bool(self.chk_rap.isChecked()))
         s.setValue("adv_rap_bias", bool(self.chk_rap_bias.isChecked()))
+        s.setValue("adv_repair_gaps", bool(self.chk_repair_gaps.isChecked()))
         for key, ctrl in self.curve_controls.items():
             s.setValue(f"curve_{key}_enabled", bool(ctrl["check"].isChecked()))
             s.setValue(f"curve_{key}_scale", round(float(ctrl["scale"].value()), 2))
@@ -850,7 +866,7 @@ class MainWindow(QMainWindow):
         widgets: list[QWidget] = [
             self.text_edit, self.clear_btn, self.rate_slider, self.rate_spin, self.adv_toggle, self.adv_reset,
             self.dir_edit, self.browse_btn, self.name_edit, self.chk_rap, self.chk_rap_bias,
-            self.p_breath_gain, self.p_breath_center,
+            self.chk_repair_gaps, self.p_breath_gain, self.p_breath_center,
             self.pitch_center_spin, self.pitch_scale_spin, self.p_pitch_shift,
         ]
         for ctrl in self.curve_controls.values():
@@ -914,6 +930,7 @@ class MainWindow(QMainWindow):
                 pitch_scale=advanced["pitch_transform"]["scale"],
                 pitch_shift=advanced["pitch_transform"]["shift"],
                 rap_pitch_bias_cents=advanced["rap_pitch_bias_cents"],
+                repair_note_gaps=advanced["repair_note_gaps"],
                 curve_options=advanced["curve_options"], app_version=__version__,
             )
             save_tts_project(project_path, project_doc)
@@ -1159,6 +1176,7 @@ class MainWindow(QMainWindow):
             bias_on = False
         self.chk_rap_bias.setChecked(bias_on)
         self.chk_rap_bias.setEnabled(self.chk_rap.isChecked())
+        self.chk_repair_gaps.setChecked(bool(opts.get("repair_note_gaps", True)))
         self._apply_curve_ui(opts["curve_options"])
         # Previous results belong to another task; clear them so buttons cannot open a stale SVP/WAV.
         self._current = None
