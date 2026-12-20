@@ -40,6 +40,9 @@ QScrollArea#ScrollArea {{
 QScrollArea#ScrollArea > QWidget > QWidget {{
     background: transparent;
 }}
+QDialog#SettingsDialog {{
+    background: {BG};
+}}
 QFrame#Header {{
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #121b26, stop:0.55 #131e2a, stop:1 #10202a);
     border-bottom: 1px solid {BORDER_SOFT};

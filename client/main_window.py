@@ -6,13 +6,14 @@ import subprocess
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QSettings, QSize, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QIcon, QKeySequence, QPalette, QPixmap, QShortcut
+from PySide6.QtCore import QSettings, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QIcon, QKeySequence, QPalette, QPixmap, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSpinBox,
     QApplication,
     QCheckBox,
+    QDialog,
     QDoubleSpinBox,
     QFileDialog,
     QFrame,
@@ -38,7 +39,8 @@ from PySide6.QtWidgets import (
 
 from . import __version__, paths, theme
 from .paths import APP_NAME, APP_TITLE, DEFAULT_OUT_DIR, MODEL_PATH, ROOT, sanitize_filename
-from .synthv1 import open_in_synthv1
+from .settings_dialog import SynthVPathsDialog
+from .sv_launcher import launch_synthv1, launch_synthv2
 from .widgets import ContourWidget, ParamRow, WaveformWidget
 from .worker import TaskThread
 
@@ -101,6 +103,9 @@ class MainWindow(QMainWindow):
         self._svp_path: Path | None = None
         self._sv1_path: Path | None = None
         self._wav_path: Path | None = None
+        # SynthV executable locations are user-configured and empty on first launch.
+        self._synthv2_exe = ""
+        self._synthv1_exe = ""
 
         self.setWindowTitle(APP_TITLE)
         icon_path = paths.ASSETS / "icon.png"
@@ -193,6 +198,13 @@ class MainWindow(QMainWindow):
         titles.addWidget(t2)
         lay.addLayout(titles)
         lay.addStretch(1)
+        self.btn_settings = QPushButton("设置")
+        self.btn_settings.setObjectName("SecondarySmall")
+        self.btn_settings.setCursor(Qt.PointingHandCursor)
+        self.btn_settings.setMinimumHeight(30)
+        self.btn_settings.setToolTip("设置 SynthV 2 / SynthV 1 的 .exe 位置")
+        self.btn_settings.clicked.connect(self._open_settings)
+        lay.addWidget(self.btn_settings)
         return header
 
     def _new_card(self) -> tuple[QFrame, QVBoxLayout]:
@@ -526,7 +538,8 @@ class MainWindow(QMainWindow):
         self.btn_open_sv.setCursor(Qt.PointingHandCursor)
         self.btn_open_sv.setMinimumHeight(32)
         self.btn_open_sv.setToolTip(
-            "用默认程序打开已生成的 SV2 .svp；在 SynthV 里选择你已安装/想用的虚拟歌姬（本客户端不预设、不选择声库）。"
+            "用右上角“设置”中指定的 SynthV 2 .exe 打开已生成的 SV2 .svp；"
+            "在 SynthV 里选择你已安装/想用的虚拟歌姬（本客户端不预设、不选择声库）。"
         )
         self.btn_open_sv.clicked.connect(self._open_in_synthv)
         lay.addWidget(self.btn_open_sv)
@@ -536,7 +549,7 @@ class MainWindow(QMainWindow):
         self.btn_open_sv1.setCursor(Qt.PointingHandCursor)
         self.btn_open_sv1.setMinimumHeight(32)
         self.btn_open_sv1.setToolTip(
-            "通过桌面上的 SynthV 1 快捷方式打开兼容版工程（<名字>_sv1.svp）。"
+            "用右上角“设置”中指定的 SynthV 1 .exe 打开兼容版工程（<名字>_sv1.svp）。"
             "SV1 不支持 Rap 音符，此版本使用 singing 音符且不加诗岸 +55 音分补偿；SV2 工程不受影响。"
         )
         self.btn_open_sv1.clicked.connect(self._open_in_synthv1)
@@ -799,6 +812,9 @@ class MainWindow(QMainWindow):
             except Exception:
                 pass
         self.dir_edit.setText(str(s.value("output_dir", str(DEFAULT_OUT_DIR)) or DEFAULT_OUT_DIR))
+        # SynthV paths are deliberately empty until the user picks them via the top-right 设置 button.
+        self._synthv2_exe = str(s.value("synthv2_exe", "") or "").strip()
+        self._synthv1_exe = str(s.value("synthv1_exe", "") or "").strip()
         # 文件名始终默认“未命名”；旧版注册表里可能残留 “《春》” 等 last_name，不再恢复。
         self.name_edit.setText("未命名")
         try:
@@ -845,6 +861,8 @@ class MainWindow(QMainWindow):
         s = self.settings
         s.setValue("geometry", self.saveGeometry())
         s.setValue("output_dir", self.dir_edit.text().strip() or str(DEFAULT_OUT_DIR))
+        s.setValue("synthv2_exe", self._synthv2_exe)
+        s.setValue("synthv1_exe", self._synthv1_exe)
         s.setValue("rate", self.rate_spin.value())
         s.setValue("adv_breath_gain", self.p_breath_gain.value())
         s.setValue("adv_breath_center", self.p_breath_center.value())
@@ -860,6 +878,13 @@ class MainWindow(QMainWindow):
             s.setValue(f"curve_{key}_enabled", bool(ctrl["check"].isChecked()))
             s.setValue(f"curve_{key}_scale", round(float(ctrl["scale"].value()), 2))
         s.sync()
+
+    def _open_settings(self) -> None:
+        dlg = SynthVPathsDialog(self, self._synthv2_exe, self._synthv1_exe)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self._synthv2_exe, self._synthv1_exe = dlg.synthv_paths()
+            self._save_settings()
+            self._append_log("已保存 SynthV 可执行文件位置")
 
     # ------------------------------------------------------------------ action state
     def _input_widgets(self) -> list[QWidget]:
@@ -1097,21 +1122,41 @@ class MainWindow(QMainWindow):
                 self.table.setItem(r, c, item)
 
     # ------------------------------------------------------------------ files
+    def _ensure_synthv_path(self, version: int) -> str | None:
+        """Return the configured exe, prompting the settings dialog if it is still empty."""
+        attr = "_synthv2_exe" if version == 2 else "_synthv1_exe"
+        exe = str(getattr(self, attr) or "").strip()
+        if exe:
+            return exe
+        self._append_log(f"尚未设置 SynthV {version} 的 .exe 位置。")
+        QMessageBox.information(
+            self, f"请先设置 SynthV {version}",
+            f"请先在右上角“设置”里选择 SynthV {version} 的 .exe 文件。",
+        )
+        self._open_settings()
+        return str(getattr(self, attr) or "").strip() or None
+
     def _open_in_synthv(self) -> None:
         if not self._svp_path or not self._svp_path.exists():
             return
+        exe = self._ensure_synthv_path(2)
+        if not exe:
+            return
         try:
-            os.startfile(str(self._svp_path))  # type: ignore[attr-defined]
-            self._append_log(f"已请求用默认程序打开：{self._svp_path.name}")
+            message = launch_synthv2(exe, self._svp_path)
+            self._append_log(message)
         except Exception as e:
-            QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._svp_path)))
-            self._append_log(f"打开工程：{e}")
+            self._append_log(f"打开 SynthV 2 失败：{e}")
+            QMessageBox.warning(self, "无法打开 SynthV 2", str(e))
 
     def _open_in_synthv1(self) -> None:
         if not self._sv1_path or not self._sv1_path.exists():
             return
+        exe = self._ensure_synthv_path(1)
+        if not exe:
+            return
         try:
-            message = open_in_synthv1(self._sv1_path)
+            message = launch_synthv1(exe, self._sv1_path)
             self._append_log(message)
         except Exception as e:
             self._append_log(f"打开 SynthV 1 失败：{e}")

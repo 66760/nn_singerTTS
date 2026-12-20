@@ -103,6 +103,9 @@ def main():
     assert win.btn_open_sv.text() == "在 SynthV 2 中打开"
     assert win.btn_open_sv1.parent() is not None and win.btn_open_sv1.isEnabled() is False
     assert win.btn_open_sv1.text() == "在 SynthV 1 中打开"
+    # Settings button is in the top-right header; both SynthV .exe paths start empty.
+    assert win.btn_settings.parent() is not None and win.btn_settings.text() == "设置"
+    assert win._synthv2_exe == "" and win._synthv1_exe == ""
     assert win.chk_repair_gaps.isChecked() is True
     assert "自动修补" in win.chk_repair_gaps.text()
     top_texts = [lbl.text() for lbl in win.findChildren(QLabel)]
