@@ -43,7 +43,7 @@ def cmd_say(args):
     plan = speak(args.text, out_svp, checkpoint=args.checkpoint, rate=args.rate, device=args.device,
                  musical_type=args.musical_type, rap_pitch_bias_cents=args.rap_pitch_bias_cents,
                  format_version="sv1" if args.sv1 else "sv2", repair_note_gaps=args.repair_note_gaps,
-                 **kwargs)
+                 compensate_phoneme_advance=args.compensate_phoneme_advance, **kwargs)
     print(f"svp: {out_svp}")
     print(f"plan: {out_svp.with_suffix('.plan.json')}")
     print(f"lang: {plan['lang']}  units: {len(plan['notes'])}  duration: {plan['duration']:.2f}s  rate: {args.rate}")
@@ -98,6 +98,9 @@ def main(argv=None):
                    help="write a Synthesizer V Studio 1 compatible project (format 134, singing notes)")
     p.add_argument("--no-repair-note-gaps", dest="repair_note_gaps", action="store_false",
                    help="keep raw note timing instead of snapping adjacent notes <0.05 s apart")
+    p.add_argument("--no-compensate-phoneme-advance", dest="compensate_phoneme_advance",
+                   action="store_false",
+                   help="do not apply the SV2 Mandarin initial-phoneme advance timing compensation")
     p.add_argument("--render", action="store_true", help="also drive local SynthV to export a WAV (Windows GUI automation)")
     p.add_argument("--render-dir", default=None)
     p.add_argument("--render-timeout", type=float, default=90.0)

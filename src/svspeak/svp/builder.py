@@ -20,6 +20,7 @@ import uuid
 from pathlib import Path
 
 from ..config import BLICKS_PER_QUARTER, DEFAULT_BPM, NEUTRAL_VOICE
+from ..phoneme_advance import predict_note_advance_seconds
 from ..text.phonemes import LANG_TO_SV_LANGUAGE, to_xsampa
 
 PARAM_NAMES = ["pitchDelta", "vibratoEnv", "loudness", "tension", "breathiness", "voicing", "gender", "toneShift", "mouthOpening"]
@@ -135,12 +136,23 @@ def _make_note(lyric: str, phonemes: str, onset_b: int, duration_b: int, pitch: 
 def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | None = None, *, name: str = "speech",
               language_override: str = "mandarin", voice: dict | None = None, bpm: float = DEFAULT_BPM,
               project_uuid: str | None = None, bit_depth: int = 16, sample_rate: int = 48000,
-              musical_type: str = "rap", repair_note_gaps: bool = True) -> dict:
+              musical_type: str = "rap", repair_note_gaps: bool = True,
+              compensate_phoneme_advance: bool = True) -> dict:
     """Build a complete single-track .svp v204 project.
 
     notes: list of {lyric, phonemes, onset (s), duration (s), pitch (MIDI int),
-                    detune (cents int, optional), lang ("zh"/"en", optional)}
+                    detune (cents int, optional), lang ("zh"/"en", optional),
+                    pinyin (optional, used for initial-phoneme advance compensation)}
     curves: {param_name: [(seconds, value), ...]} with any of pitchDelta/vibratoEnv/loudness/breathiness/...
+
+    compensate_phoneme_advance (default True): SynthV 2 Pro shifts the vowel to the note
+    onset and pulls a Mandarin multi-phoneme syllable's initial consonant before it.  For
+    those notes, move the note onset later by the estimated lead and shorten its duration
+    by the same amount so the consonant starts at the original onset.  If the raw notes
+    were contiguous, extend each preceding note up to the next shifted onset so SV's piano
+    roll stays one continuous block instead of showing a consonant-sized gap; the last note
+    keeps the raw end.  Curves keep their original absolute timeline.  Set False for raw
+    model timing.
 
     musical_type="rap" (default): SynthV's rap/speech-like note type. Notes get
     attributes.phoneset="xsampa" and their phonemes are converted from the system table to
@@ -168,6 +180,9 @@ def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | 
     max_end_b = 0
     prev_end_b = 0
     prev_end_s = None
+    base_onsets_b: list[int] = []
+    base_ends_b: list[int] = []
+    note_shifts_b: list[int] = []
     for n in sorted(notes, key=lambda x: x["onset"]):
         onset_b = blick_from_seconds(n["onset"], bpm)
         dur_b = max(1, blick_from_seconds(n["duration"], bpm))
@@ -178,6 +193,22 @@ def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | 
                 and abs(float(n["onset"]) - prev_end_s) < 0.05):
             onset_b = prev_end_b
         note_lang = n.get("lang") or default_lang
+        base_onset_b = onset_b
+        base_end_b = onset_b + dur_b
+        shift_b = 0
+        if compensate_phoneme_advance and note_lang in ("zh", "mandarin"):
+            lead_s = predict_note_advance_seconds(n, note_lang)
+            shift_b = int(round(lead_s * bps))
+            if shift_b > 0:
+                # Leave at least 25% of the note for the vowel/remaining phonemes.
+                # Moving the onset and reducing duration keeps the note end unchanged
+                # until the contiguous-note bridge step below fills the consonant gap.
+                shift_b = min(shift_b, max(0, int(dur_b * 0.75)))
+                onset_b += shift_b
+                dur_b -= shift_b
+        base_onsets_b.append(base_onset_b)
+        base_ends_b.append(base_end_b)
+        note_shifts_b.append(shift_b)
         phones = str(n.get("phonemes", ""))
         extra_attr: dict = {}
         if musical_type == "rap":
@@ -191,6 +222,17 @@ def build_svp(notes: list[dict], curves: dict[str, list[tuple[float, float]]] | 
         prev_end_b = onset_b + dur_b
         prev_end_s = prev_end_b / bps
         max_end_b = max(max_end_b, prev_end_b)
+
+    # Phoneme-advance compensation deliberately creates a small gap before each shifted
+    # note so its consonant has room before the vowel.  If the model's notes were contiguous,
+    # fill that visual gap by extending the preceding note up to the shifted next onset.
+    # The engine still starts the next consonant at its original onset, but SV's piano roll
+    # shows one continuous block instead of "note [gap] note".  Real pauses (base gap > 0) are
+    # untouched, and the last note keeps its original end.
+    if compensate_phoneme_advance:
+        for i in range(len(note_objs) - 1):
+            if base_ends_b[i] == base_onsets_b[i + 1] and note_shifts_b[i + 1] > 0:
+                note_objs[i]["duration"] += note_shifts_b[i + 1]
 
     params = _default_params()
     for param, pts in curves.items():

@@ -160,6 +160,7 @@ def generate_svp(text: str, rate: float, advanced: dict, out_dir: str | Path, na
         log(f"诗岸 Rap 音高补偿：整条 pitchDelta +{rap_pitch_bias_cents:.0f} 音分（含保持/桥接点）")
     if not repair_note_gaps:
         log("音符间小空隙自动修补：关闭（保留原始音符时间）")
+    log("SV2 音素提前补偿：中文多音素音节后移音符起点；相邻音符自动补齐保持连续（SV1 不受影响）")
     progress(58, "正在写入 .svp 工程与计划文件…")
     svp_path = out_dir / f"{name}.svp"
     # Keep an unmodified copy for the SV1-compatible vocal export: SV1 has no rap notes,

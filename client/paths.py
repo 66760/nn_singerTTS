@@ -23,7 +23,7 @@ LOG_DIR = ROOT / "logs"
 ASSETS = BUNDLE / "client" / "assets"
 APP_NAME = "nn_singerTTS"
 APP_TITLE = "nn_singerTTS · 虚拟歌姬说话语调教"
-VERSION = "1.6.2"
+VERSION = "1.6.3"
 
 for _p in (str(SRC), str(TOOLS)):
     if _p not in sys.path:

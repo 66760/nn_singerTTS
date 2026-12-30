@@ -6,8 +6,8 @@
 
 ## 下载
 
-- **Windows 便携版（推荐）**：[Releases](https://github.com/66760/nn_singerTTS/releases) 下载 `nn_singerTTS-v1.6.2-windows-x64-portable.zip`，解压后运行 `nn_singerTTS/nn_singerTTS.exe`，无需安装 Python。
-- **源码**：本仓库或 Release 的 `nn_singerTTS-v1.6.2-source.zip`。需要 Python 3.10：`pip install -r requirements.txt`，然后 `python app.py`。
+- **Windows 便携版（推荐）**：[Releases](https://github.com/66760/nn_singerTTS/releases) 下载 `nn_singerTTS-v1.6.3-windows-x64-portable.zip`，解压后运行 `nn_singerTTS/nn_singerTTS.exe`，无需安装 Python。
+- **源码**：本仓库或 Release 的 `nn_singerTTS-v1.6.3-source.zip`。需要 Python 3.10：`pip install -r requirements.txt`，然后 `python app.py`。
 - 仓库：<https://github.com/66760/nn_singerTTS>
 
 发布包只包含客户端和推理模型，不含训练数据集、训练器、SynthV 软件或任何声库。
@@ -25,7 +25,8 @@
 
 - 右上角“设置”可配置 SynthV 2 / SV1 的 `.exe` 路径；路径只保存在本机，留空时点击打开会提示设置。
 - 中文前端：多音字、一/不/三声变调、轻声、句内韵律。
-- 所有导出音符 MIDI 固定 `C4 = 60`，音高曲线仍按模型预测的 F0 生成；第一个音符默认从 1.0 s 开始。
+- 所有导出音符 MIDI 固定 `C4 = 60`，音高曲线仍按模型预测的 F0 生成；第一声母默认从约 1.0 s 起音（SV2 补偿后音符块起点会略微后移）。
+- SV2 中文多音素音符会做音素提前补偿：首辅音保持在原音节起点附近，相邻音符自动补齐为连续；SV1 保持原始音符时间。
 - 曲线首尾保持真实计算值、停顿平滑桥接，不再插入 0 锚点。
 - 可选“诗岸 Rap 音高补偿（+55 音分）”；使用其他声库或 singing 模式建议关闭。
 - “自动修补音符间小空隙（< 0.05 s）”默认开启，可在界面上关闭以保留模型原始音符时间；对 SV2 和 SV1 工程同时生效。

@@ -262,7 +262,8 @@ class ProsodyModel:
             breath_segments.append((float(onsets[i]), float(ends[i]), b_note))
             loud_segments.append((float(onsets[i]), float(ends[i]), l_note))
             notes.append({"lyric": u.lyric or u.text, "phonemes": " ".join(u.phones), "onset": float(onsets[i]),
-                          "duration": float(d), "pitch": pitch, "detune": 0, "lang": u.lang})
+                          "duration": float(d), "pitch": pitch, "detune": 0, "lang": u.lang,
+                          "pinyin": getattr(u, "pinyin", "")})
             unit_info.append({
                 "text": u.text, "lang": u.lang, "onset": round(float(onsets[i]), 4), "duration": round(float(d), 4),
                 "pause_after": int(u.pause_after), "pitch": pitch, "median_f0_midi": round(float(med), 2),
@@ -309,7 +310,8 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
                  language_override: str | None = None, project_name: str | None = None,
                  musical_type: str = "rap", curve_options: dict | None = None,
                  pitch_transform: dict | None = None, rap_pitch_bias_cents: float = 0.0,
-                 format_version: str = "sv2", repair_note_gaps: bool = True) -> dict:
+                 format_version: str = "sv2", repair_note_gaps: bool = True,
+                 compensate_phoneme_advance: bool = True) -> dict:
     """Write plan["notes"] + plan["curves"] to .svp.
 
     curve_options (optional): per-curve {"enabled": bool, "scale": float}; disabling a curve
@@ -336,6 +338,14 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
     repair_note_gaps (default True) snaps adjacent notes separated by less than 0.05 s
     (including tiny rounding gaps/overlaps) to exact contiguity for both SV1 and SV2
     output; set False to preserve the raw model note timing.
+
+    compensate_phoneme_advance (default True, SV2 only): for Mandarin multi-phoneme
+    syllables, move each note onset later by the estimated SynthV 2 Pro consonant lead
+    and shorten its duration by the same amount, so the leading phoneme's audible start
+    lands at the original syllable onset.  Originally contiguous notes are bridged back
+    together by extending the preceding note to the next shifted onset (the last note
+    keeps its raw end), so SV1/SV2 note timing stays visually continuous.  SV1 output
+    keeps raw note timing and is unaffected.
     """
     out_svp = Path(out_svp)
     fmt = str(format_version).lower()
@@ -363,6 +373,7 @@ def synth_to_svp(plan: dict, out_svp: str | Path, name: str | None = None, voice
         project = build_svp(
             plan["notes"], plan["curves"], name=project_name or pname, language_override=override,
             voice=voice, musical_type=musical_type, repair_note_gaps=repair_note_gaps,
+            compensate_phoneme_advance=compensate_phoneme_advance,
         )
     save_svp(project, out_svp)
     return project
@@ -372,7 +383,7 @@ def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, 
           device: str | None = "auto", musical_type: str = "rap",
           curve_options: dict | None = None, pitch_transform: dict | None = None,
           voice: dict | None = None, rap_pitch_bias_cents: float = 0.0, format_version: str = "sv2",
-          repair_note_gaps: bool = True, **kwargs) -> dict:
+          repair_note_gaps: bool = True, compensate_phoneme_advance: bool = True, **kwargs) -> dict:
     """Convenience one-shot API: text + speech rate -> .svp file and plan dict.
 
     curve_options is forwarded to synth_to_svp (per-curve enable/scale controls);
@@ -393,7 +404,8 @@ def speak(text: str, out_svp: str | Path, checkpoint: str | Path | None = None, 
     out_svp = Path(out_svp)
     synth_to_svp(plan, out_svp, name=out_svp.stem, musical_type=musical_type, curve_options=curve_options,
                  pitch_transform=pitch_transform, voice=voice, rap_pitch_bias_cents=rap_pitch_bias_cents,
-                 format_version=format_version, repair_note_gaps=repair_note_gaps)
+                 format_version=format_version, repair_note_gaps=repair_note_gaps,
+                 compensate_phoneme_advance=compensate_phoneme_advance)
     # save a plan (without numpy frame arrays) for inspection
     plan_json = {k: v for k, v in plan.items() if k not in ("frame_curves", "curves")}
     plan_json["curve_points"] = {k: len(v) for k, v in plan["curves"].items()}
