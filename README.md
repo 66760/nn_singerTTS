@@ -1,5 +1,6 @@
 # nn_singerTTS
 
+求star
 文字 + 语速 → Synthesizer V Studio 2 / 1 工程。约 127 万参数的本地小模型，CPU 即可运行，解压即用或一行命令启动。
 
 ![客户端界面](docs/client_screenshot_contour.png)
